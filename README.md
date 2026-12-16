@@ -43,11 +43,15 @@ Open it from the new icon. It runs full screen, without the browser bar.
 
 ## Using the app
 
-- **+ button:** add a shift (company, site, address, date, time, rate or amount). Names you typed before appear as suggestions.
-- **Home:** next shift on a card (tap **Details** to flip it), money owed, this week, today and coming up.
-- **Open in Maps:** opens directions to the shift address.
-- **Money:** unpaid shifts, overdue ones in red, **Mark paid** when money arrives.
-- **Menu (☰):** month and all-time totals, your name, usual pay delay, currency, backup, restore, Excel export, sample data.
+- **First open:** the app asks for your name (and an optional profile photo). Both stay in the app until you change them in **Settings**.
+- **Add shift** (green button): security, food delivery, or **Other** for any other work type. Names you typed before appear as suggestions.
+- **Dashboard:** greeting, money owed, overdue, this week, the next shift on a card (tap **Details** to flip it), today and coming up.
+- **Calendar:** every shift, pay date and payment on its day. Tap a day to see all its details.
+- **Shifts:** all shifts with search and filters. Each one has a **PDF** button.
+- **Payments:** the full payment record (paid, part paid, pending, overdue, not due yet), with **Mark paid**, Excel export and a PDF of the list.
+- **Analytics:** graphs of earnings by month, hours by weekday, work type and company, plus what stands out.
+- **Settings:** profile name and photo, pay delay, currency, backup, restore, Excel, PDF of all records, sample data.
+- The app reopens on the same page and month you left it on.
 
 ## Keep the data safe
 
@@ -58,4 +62,4 @@ Data is saved on the phone only. If the app or the browser's website data is del
 
 ## Updating the app later
 
-Replace `index.html` on Netlify or GitHub, and change `VERSION` at the top of `sw.js` (for example `shiftpay-v2`) so phones pick up the new version. The saved shifts are kept.
+Replace `index.html` on Netlify or GitHub, and change `VERSION` at the top of `sw.js` (for example `shiftpay-v3`) so phones pick up the new version. The saved shifts are kept.

@@ -4,332 +4,442 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shift Pay</title>
-<meta name="claude:search" content="Shift Pay is a phone app for tracking work shifts and the pay owed for them. Add security or delivery shifts with place, time and rate, see the next shift on a 3D flip card with a maps link, and mark payments pending, part paid or paid. Navy and blue cards with green accents, a side menu with monthly totals, settings, backup and Excel export. Also a shift diary, rota planner or wage tracker.">
-<meta name="theme-color" content="#00305f">
+<meta name="claude:search" content="Shift Pay is a shift and pay tracker for security, food delivery and other work. A clean business dashboard with a left module list, header chips, a month calendar showing every shift and pay date, a payment record with paid, pending and overdue status, charts of earnings by month, work type, company and weekday, and a PDF for each shift. Also a rota planner, wage tracker or timesheet app.">
+<meta name="theme-color" content="#0078d4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shift Pay">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-:root{--bg:#eef2f6;--ink:#16202b;--card:#fff;--line:#e2e7ed;--field:#c9d1da;--mute:#5b6673;--head:#00305f;--navy:#00305f;--blue:#1e7bc4;--green:#8dc63f;--gdark:#3f7a12;--tint:#e8f1fa;--gtint:#eef7e3;--warn:#c62828;--warnbg:#fdeeee;--sh:0 10px 28px rgba(0,48,95,.09),0 2px 6px rgba(0,48,95,.05);color-scheme:light}
-:root[data-theme=dark]{--bg:#0b1219;--ink:#e6ebf0;--card:#141f2a;--line:#243241;--field:#3a4c5e;--mute:#9aa7b4;--head:#d6e8fa;--navy:#0b4f8f;--blue:#5aa9ea;--gdark:#a6dc63;--tint:#1a2938;--gtint:#1c2a16;--warn:#ff8a8a;--warnbg:#3a1d22;--sh:0 10px 28px rgba(0,0,0,.35);color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1219;--ink:#e6ebf0;--card:#141f2a;--line:#243241;--field:#3a4c5e;--mute:#9aa7b4;--head:#d6e8fa;--navy:#0b4f8f;--blue:#5aa9ea;--gdark:#a6dc63;--tint:#1a2938;--gtint:#1c2a16;--warn:#ff8a8a;--warnbg:#3a1d22;--sh:0 10px 28px rgba(0,0,0,.35);color-scheme:dark}}
+:root{--app:#f3f3f3;--main:#fff;--card:#fff;--sub:#f6f8fa;--line:#d0d7de;--line2:#e6e9ed;--ink:#1f2328;--mute:#57606a;--head:#0b2d5c;--navy:#0b2d5c;--accent:#0078d4;--green:#2fb344;--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--goodt:#0a7d1c;--warnt:#8a5a00;--critt:#b42318;--goodbg:#e7f6ea;--warnbg:#fff3d6;--critbg:#fdecec;color-scheme:light}
+:root[data-theme=dark]{--app:#1b1f24;--main:#15191e;--card:#1e242b;--sub:#252c34;--line:#38414b;--line2:#2c333c;--ink:#e6edf3;--mute:#9aa4af;--head:#cfe2ff;--navy:#2563a8;--accent:#2b88d8;--s1:#338ced;--s2:#e76624;--s3:#00a888;--goodt:#5bd47a;--warnt:#f2c14e;--critt:#ff8f85;--goodbg:#15301d;--warnbg:#382c10;--critbg:#3b1a1a;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--app:#1b1f24;--main:#15191e;--card:#1e242b;--sub:#252c34;--line:#38414b;--line2:#2c333c;--ink:#e6edf3;--mute:#9aa4af;--head:#cfe2ff;--navy:#2563a8;--accent:#2b88d8;--s1:#338ced;--s2:#e76624;--s3:#00a888;--goodt:#5bd47a;--warnt:#f2c14e;--critt:#ff8f85;--goodbg:#15301d;--warnbg:#382c10;--critbg:#3b1a1a;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0}
-body{background:radial-gradient(900px 520px at 105% -5%,rgba(141,198,63,.2),transparent 60%),radial-gradient(760px 620px at -10% 40%,rgba(30,123,196,.14),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-weight:700;line-height:1.1;margin:0;color:var(--head)}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
-.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;font-weight:600;font-size:16px;text-decoration:none}
-.btn.pri{background:linear-gradient(135deg,#0b4f8f,#00305f);color:#fff;box-shadow:0 6px 14px rgba(0,48,95,.25)}
-.btn.sec{background:var(--card);color:var(--head);border:1.5px solid var(--field)}
-.mi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}.mi .ic{width:16px;height:16px}
-.mi.b{background:var(--tint);color:var(--blue)}.mi.g{background:var(--gtint);color:var(--gdark)}.mi.n{background:var(--tint);color:var(--head)}.mi.r{background:var(--warnbg);color:var(--warn)}
+body{background:var(--app);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.2;color:var(--head)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn.navy{background:var(--navy);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.out{background:var(--card);border-color:var(--line);color:var(--head)}.btn.red{background:var(--card);border-color:var(--line);color:var(--critt)}
+.sq{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--head);flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.av{border-radius:50%;background:var(--navy) center/cover no-repeat;color:#fff;display:grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s1);flex:none}.dot.d{background:var(--s2)}.dot.o{background:var(--s3)}
+.st{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap;background:var(--sub);color:var(--mute)}.st .ic{width:13px;height:13px}
+.st.paid,.st.live{background:var(--goodbg);color:var(--goodt)}.st.pend,.st.part{background:var(--warnbg);color:var(--warnt)}.st.late{background:var(--critbg);color:var(--critt)}
+.empty{margin:0;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+@media (pointer:coarse){.btn{min-height:44px}.sq{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="app" id="app">
 
-<header class="hd home" id="hd">
+<aside class="side" id="side" aria-label="Menu">
 <style>
-.hd{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,#00264d 0%,#00305f 38%,#0b4f8f 78%,#1e7bc4 125%);border-radius:0 0 28px 28px;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:62px}
-.hd.home{padding-bottom:76px}
-.hd-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hd-row{position:relative;display:flex;align-items:center;gap:10px;min-height:54px}
-.ib{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:rgba(255,255,255,.13);color:#fff}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;flex:1}
-.brand svg{width:26px;height:26px;flex:none}
-.hd-date{font-size:14px;opacity:.85;white-space:nowrap}
-.hd-hi,.hd-title{position:relative;margin-top:12px}
-.hd-hi h1,.hd-title{color:#fff;font-size:clamp(28px,7vw,38px)}
-.hd-hi p{margin:6px 0 0;opacity:.85}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--app);border-right:1px solid var(--line);padding:max(12px,env(safe-area-inset-top,0px)) 10px calc(14px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
+.side-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--head)}.logo svg{width:28px;height:28px}
+.prof{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-align:left;width:100%}
+.prof .av{width:40px;height:40px;font-size:15px}.prof b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prof small{color:var(--mute);font-size:13px}
+.side-h{margin:8px 2px 0;font-weight:700}
+.srch{position:relative}.srch .ic{position:absolute;left:10px;top:50%;margin-top:-8px;color:var(--mute)}
+.srch input{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px 0 32px;font-size:16px}
+.srch input:focus{outline:none;border-color:var(--navy)}
+.minil{display:grid;gap:2px;max-height:230px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px}
+.mrow{display:grid;grid-template-columns:8px minmax(0,1fr);gap:8px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:6px;border-radius:6px;font-size:13px}
+.mrow:hover{background:var(--sub)}.mrow b{font-weight:600;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mrow span span{color:var(--mute);display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mods{display:grid;gap:3px}
+.mods button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 12px;border:0;background:var(--card);border-radius:4px;text-align:left;color:var(--ink)}
+.mods button[aria-current=page]{background:var(--navy);color:#fff}
+.mods .ic{color:var(--mute)}.mods button[aria-current=page] .ic{color:#fff}
+.side-foot{margin:auto 0 0;padding:10px 4px 0;font-size:13px;color:var(--mute)}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(0,20,40,.4)}
+@media(max-width:959px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;height:auto;z-index:40;width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform .28s,visibility 0s .28s}.side.open{transform:none;visibility:visible;transition:transform .28s;box-shadow:10px 0 30px rgba(0,0,0,.2)}}
+@media(min-width:960px){.mob{display:none!important}}
 </style>
-<svg class="hd-art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="10" stroke-linecap="round"><path d="M-10 64 410 22"/><path d="M-10 176 410 136"/><path d="M92-10l30 240"/><path d="M252-10l20 240"/></g>
-<path d="M150 236C210 200 250 214 300 180S350 150 372 150" fill="none" stroke="#8dc63f" stroke-opacity=".75" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-<circle cx="372" cy="150" r="14" fill="#8dc63f" fill-opacity=".22"/><circle cx="372" cy="150" r="5.5" fill="#8dc63f"/>
-<circle cx="350" cy="200" r="80" fill="#fff" fill-opacity=".04"/><circle cx="30" cy="0" r="56" fill="#fff" fill-opacity=".05"/>
-</svg>
-<div class="wrap">
-<div class="hd-row"><button class="ib" type="button" data-menu aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="24" rx="7" fill="#fff"/><path d="M1 10V9a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v1z" fill="#1e7bc4"/><rect x="6" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="19.4" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="5" y="14" width="7" height="2.2" rx="1.1" fill="#c3d3e3"/><rect x="5" y="18.5" width="5" height="2.2" rx="1.1" fill="#c3d3e3"/><circle cx="19" cy="19" r="5.6" fill="#8dc63f"/><path d="M17.3 21.6h4M18 21.6v-3.4a1.6 1.6 0 0 1 3-.8M17 19.3h3" stroke="#00305f" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Shift Pay</span><span class="hd-date" id="today"></span></div>
-<div class="hd-hi" id="hd-hi"><h1 id="hello">Hi there</h1><p id="hello-sub">Your shifts and pay in one place.</p></div>
-<h1 class="hd-title" id="hd-title" hidden>Shifts</h1>
+<div class="side-row"><span class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="24" rx="6" fill="#0b2d5c"/><path d="M1 10V9a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v1z" fill="#0078d4"/><rect x="6" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="19.4" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="5" y="14" width="7" height="2.2" rx="1.1" fill="#9fb6d3"/><rect x="5" y="18.5" width="5" height="2.2" rx="1.1" fill="#9fb6d3"/><circle cx="19" cy="19" r="5.6" fill="#8dc63f"/><path d="M17.3 21.6h4M18 21.6v-3.4a1.6 1.6 0 0 1 3-.8M17 19.3h3" stroke="#0b2d5c" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Shift Pay</span><button class="sq mob" type="button" data-close-side aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<button class="prof" type="button" data-view="set"><span class="av" id="side-av"></span><span><b id="side-name">You</b><small>Edit profile</small></span></button>
+<div class="side-h">Find shift</div>
+<div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sq" type="search" placeholder="Search site or company…" aria-label="Search shifts" autocomplete="off"></div>
+<div class="minil" id="side-list"></div>
+<div class="side-h">Modules</div>
+<nav class="mods" aria-label="Modules">
+<button type="button" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Dashboard</button>
+<button type="button" data-view="cal"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+<button type="button" data-view="shifts"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Shifts</button>
+<button type="button" data-view="pay"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg>Payments</button>
+<button type="button" data-view="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
+<button type="button" data-view="set"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+</nav>
+<p class="side-foot">Shift Pay v2.0 · your data is saved on this device</p>
+</aside>
+<div class="scrim" id="scrim" hidden data-close-side></div>
+
+<div class="mainwrap">
+<header class="top">
+<style>
+.mainwrap{background:var(--main);min-height:100vh}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--main);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}.chips::-webkit-scrollbar{display:none}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);flex:none;text-align:left;min-height:42px}
+.chip .av{width:28px;height:28px;font-size:13px}
+.chip b{display:block;font-size:14px;line-height:1.2;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.chip small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.chip>.ic{color:var(--accent)}
+.ver{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:1200px){.ver{display:none}}
+@media(max-width:720px){.chip.opt,.top>[data-view=home],#top-backup{display:none}.add-t{display:none}.top .btn.green{padding:0 10px}}
+</style>
+<button class="sq mob" type="button" data-side aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="sq" type="button" data-view="home" aria-label="Dashboard"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></button>
+<div class="chips">
+<button class="chip" type="button" data-view="set"><span class="av" id="chip-av"></span><span><b id="chip-name">You</b><small>User</small></span></button>
+<button class="chip" type="button" data-view="pay"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg><span><b id="chip-owed">£0.00</b><small>Owed to you</small></span></button>
+<button class="chip opt" type="button" data-view="cal"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b id="chip-next">None booked</b><small>Next shift</small></span></button>
 </div>
+<span class="ver">Saved on this device · v2.0</span>
+<button class="btn green" type="button" data-add><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="add-t">Add shift</span></button>
+<button class="sq" type="button" id="top-backup" aria-label="Back up data" title="Back up data"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
 </header>
 
-<main class="wrap">
-<p class="note-bar" id="nostore" hidden>This preview can’t keep data after you close it. Open Shift Pay from its own link to save your shifts.</p>
+<main class="content">
+<style>
+.content{padding:20px clamp(16px,2.5vw,28px) calc(96px + env(safe-area-inset-bottom,0px));max-width:1440px}
+@media(min-width:960px){.content{padding-bottom:40px}}
+.vh{margin-bottom:16px}.vh h1{font-size:clamp(21px,3vw,26px)}.vh p{margin:4px 0 0;color:var(--mute)}
+.sec{padding:16px}.mt{margin-top:14px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.sec-h h2{font-size:15px}
+.muted{color:var(--mute);margin:0 0 10px;font-size:13px}
+.link{border:0;background:none;color:var(--accent);font-weight:600;padding:0;min-height:32px}
+.rowb{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--sub);flex-wrap:wrap}
+.seg button{min-height:32px;padding:0 12px;border:0;border-radius:6px;background:none;font-weight:600;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--head);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools .srch{flex:1 1 220px}
+.sel{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px;font-size:14px}
+.lrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.lrow:hover{border-color:var(--line);background:var(--sub)}
+.dbx{display:grid;justify-items:center;line-height:1.15;border:1px solid var(--line);border-radius:6px;padding:4px 0;background:var(--card)}.dbx small{font-size:13px;color:var(--mute)}.dbx b{font-size:17px;color:var(--head)}
+.lmid>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lmid b{font-weight:600}.lmid b .dot{margin-right:6px}.lmid span{font-size:13px;color:var(--mute)}
+.lend{display:grid;justify-items:end;gap:3px}.lend b{white-space:nowrap;color:var(--head)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:600;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--sub)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--sub)}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl b{font-weight:600}.tbl .sub{display:block;color:var(--mute)}
+.tw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.acts{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ib{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--head)}
+.sm{min-height:32px;padding:0 10px;font-size:13px}
+.tsum{display:flex;gap:6px 16px;flex-wrap:wrap;margin:0 0 10px;color:var(--mute);font-size:13px}.tsum b{color:var(--ink)}
+@media(pointer:coarse){.ib{width:40px;height:40px}.sm{min-height:40px}}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding:10px 4px;border-bottom:1px solid var(--line2)}.stack td{display:flow-root;border:0;padding:3px 6px;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-weight:600}.stack td:empty{display:none}.stack .acts{justify-content:flex-start}}
+</style>
 
 <section id="v-home" class="view">
 <style>
-.note-bar{position:relative;z-index:3;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14px;font-weight:600}
-.hero{position:relative;z-index:2;margin-top:-58px;perspective:1400px}
-.tilt{transform-style:preserve-3d;transition:transform .25s ease-out}
-.flip{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:12px 14px}.kpi small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}.kpi b{display:block;font-size:22px;color:var(--head);margin:4px 0 2px}.kpi span{font-size:13px;color:var(--mute)}
+.kpi.alert{border-color:var(--crit);background:var(--critbg)}.kpi.alert small,.kpi.alert b{color:var(--critt)}
+.grid2{display:grid;gap:14px}@media(min-width:1000px){.grid2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.flipbox{perspective:1300px}
+.flip{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1);height:100%}
 .flip.on{transform:rotateY(180deg)}
-.face{grid-area:1/1;position:relative;overflow:hidden;padding:20px clamp(18px,3vw,28px) 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg)}
-.face.back{transform:rotateY(180deg)}
-.face::after{content:"";position:absolute;right:-60px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(141,198,63,.16),transparent 70%);pointer-events:none}
-.h-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--head)}.pill .ic{width:14px;height:14px}
-.pill.del{background:var(--gtint);color:var(--gdark)}
-.h-when{margin-left:auto;background:var(--green);color:#00305f;font-weight:700;font-size:13px;padding:4px 11px;border-radius:99px}
-.h-site{font-size:clamp(26px,7vw,40px);margin:14px 0 6px}
-.b-site{font-size:24px;margin:14px 0 4px}
-.h-addr{display:flex;gap:6px;align-items:flex-start;margin:0;color:var(--mute)}.h-addr .ic{width:16px;height:16px;margin-top:4px;color:var(--blue)}
-.h-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0;padding:14px;border-radius:14px;background:var(--tint)}
-.h-facts span{display:block;font-size:13px;color:var(--mute);font-weight:600}
-.h-facts b{display:block;font-size:16px;color:var(--head);overflow-wrap:anywhere}.h-facts small{font-size:13px;color:var(--mute)}
-@media(max-width:520px){.h-facts{grid-template-columns:1fr 1fr}.h-facts div:last-child{grid-column:1/-1}}
-.h-note{display:flex;gap:8px;margin:0 0 16px;padding:10px 12px;border-radius:12px;background:var(--gtint);font-size:15px}.h-note .ic{width:16px;height:16px;margin-top:3px;color:var(--gdark)}
-.h-btns{display:flex;gap:10px;flex-wrap:wrap}
-.h-after{display:flex;gap:6px;align-items:center;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--field);font-size:14px;color:var(--mute)}.h-after .ic{width:15px;height:15px}
-.ib2{width:40px;height:40px;margin-left:auto;border:0;border-radius:12px;background:var(--tint);color:var(--head);display:grid;place-items:center}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.kv div{background:var(--tint);border-radius:12px;padding:10px 12px}.kv .w2{grid-column:1/-1}
-.kv dt{font-size:13px;color:var(--mute);font-weight:600}.kv dd{margin:0;font-weight:700;color:var(--head)}
-.wal-wrap{position:relative;isolation:isolate;margin-top:20px;perspective:1000px}
-.wal-wrap::before,.wal-wrap::after{content:"";position:absolute;z-index:-1;border-radius:18px;height:60px}
-.wal-wrap::before{left:34px;right:34px;bottom:-13px;background:#8dc63f;opacity:.85}
-.wal-wrap::after{left:16px;right:16px;bottom:-7px;background:#1e7bc4;opacity:.9}
-.wallet{position:relative;overflow:hidden;display:grid;gap:2px;width:100%;text-align:left;border:0;border-radius:20px;padding:20px 104px 20px 22px;color:#fff;background:linear-gradient(135deg,#00305f 0%,#0b4f8f 55%,#1e7bc4 100%);box-shadow:0 16px 30px rgba(0,48,95,.28);transform:rotateX(6deg);transform-origin:50% 100%;transition:transform .3s}
-button.wallet:active{transform:rotateX(0) scale(.99)}
-.wallet::before{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
-.wallet::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.13) 45%,transparent 60%);pointer-events:none}
-.w-lbl{font-size:14px;font-weight:600;opacity:.85}
-.w-amt{font-size:clamp(34px,9vw,46px);font-weight:700;line-height:1.1}
-.w-sub{font-size:14px;opacity:.85}
-.w-late{justify-self:start;margin-top:8px;background:#ffe3e3;color:#a31515;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
-.coin{position:absolute;right:24px;top:50%;width:60px;height:60px;margin-top:-30px;transform-style:preserve-3d;animation:spin 7s linear infinite}
-.coin i{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:24px;color:#00305f;background:radial-gradient(circle at 35% 30%,#f3fbe6 0,#bde383 34%,#8dc63f 62%,#5c9420 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),inset 0 -5px 9px rgba(0,0,0,.2);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.coin .cb{transform:rotateY(180deg)}
-@keyframes spin{to{transform:rotateY(360deg)}}
-.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
-.mini{padding:12px}
-.mini small{display:block;margin-top:8px;font-size:13px;color:var(--mute);font-weight:600}
-.mini b{display:block;font-size:clamp(17px,4.6vw,22px);color:var(--head);white-space:nowrap}
-.mini span:last-child{font-size:13px;color:var(--mute)}
-.sample{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--mute)}
-.sample button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--field);background:var(--card);color:var(--head);font-weight:600;font-size:14px}
-.cols{display:grid;gap:0 32px}@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 12px}.sec-h h2{font-size:20px}
-.more{border:0;background:none;padding:0 2px;min-height:40px;font-weight:700;font-size:15px;color:var(--blue)}
-.empty{margin:0 0 10px;padding:14px 16px;border:1.5px dashed var(--field);border-radius:14px;color:var(--mute);font-size:15px}
-.sh{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--sh);transition:transform .15s}
-.sh:active{transform:scale(.985)}
-.dt{display:grid;justify-items:center;border-radius:12px;padding:6px 0;line-height:1.15;border:1px solid var(--line);background:linear-gradient(160deg,var(--tint),var(--card))}
-.dt.del{background:linear-gradient(160deg,var(--gtint),var(--card))}
-.dt small{font-size:13px;color:var(--mute)}.dt b{font-size:20px;color:var(--head)}
-.mid>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.mid b{font-weight:600}.mid span{font-size:14px;color:var(--mute)}
-.mid .ic{width:14px;height:14px;margin-right:5px;vertical-align:-2px}
-.t.sec{color:var(--blue)}.t.del{color:var(--gdark)}
-.end{display:grid;justify-items:end;gap:5px}.end b{font-weight:700;white-space:nowrap;color:var(--head)}
-.chip{font-style:normal;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--mute);white-space:nowrap}
-.chip.on{background:transparent;border:1.5px solid var(--green);color:var(--head)}
-.chip.late{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn)}
-.chip.wait{background:var(--navy);color:#fff}
-.chip.paid{background:var(--gtint);color:var(--gdark)}
-.co{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px}
-.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
-.a0{background:linear-gradient(135deg,#1e7bc4,#00305f)}.a1{background:linear-gradient(135deg,#8dc63f,#3f7a12)}.a2{background:linear-gradient(135deg,#0b4f8f,#1e7bc4)}.a3{background:linear-gradient(135deg,#00305f,#5c9420)}
-.co-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.co-top b:first-child{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.co-top .amt{font-size:18px;color:var(--head);white-space:nowrap}
-.bar{height:8px;border-radius:99px;background:var(--tint);margin:8px 0 6px;overflow:hidden}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#00305f,#1e7bc4);border-radius:99px;position:relative;overflow:hidden}
-.bar .lt{position:absolute;inset:0 auto 0 0;background:var(--warn)}
-.co small{font-size:13px;color:var(--mute)}.co em{font-style:normal;color:var(--warn);font-weight:600}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg)}.face.back{transform:rotateY(180deg)}
+.nx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--sub);border:1px solid var(--line2)}
+.when{margin-left:auto;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--goodbg);color:var(--goodt)}
+.nx-site{font-size:clamp(20px,3vw,26px);margin:12px 0 4px}
+.nx-addr{display:flex;gap:6px;align-items:flex-start;margin:0;color:var(--mute)}.nx-addr .ic{margin-top:3px;color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;padding:12px;border-radius:8px;background:var(--sub);border:1px solid var(--line2)}
+.facts dt{font-size:13px;color:var(--mute);font-weight:600}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}.facts dd+dd{font-weight:400;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1}}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.kv div{background:var(--sub);border:1px solid var(--line2);border-radius:8px;padding:8px 10px}.kv .w2{grid-column:1/-1}.kv dt{font-size:13px;color:var(--mute);font-weight:600}.kv dd{margin:0;font-weight:600}
+.note{display:flex;gap:8px;margin:0 0 12px;padding:8px 10px;border-radius:8px;background:var(--warnbg);font-size:13px}.note .ic{margin-top:2px;color:var(--warnt)}
+.after{display:flex;gap:6px;align-items:center;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
+.gs ol{margin:6px 0 12px;padding-left:20px;color:var(--ink)}.gs li{margin:2px 0}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}
+.modc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.tile{width:44px;height:44px;border-radius:8px;background:var(--sub);border:1px solid var(--line2);display:grid;place-items:center;color:var(--mute)}.tile .ic{width:20px;height:20px}
+.modc b{display:block;font-size:15px}.modc span{display:block;font-size:13px;color:var(--mute)}
+.co{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}.co:last-child{border-bottom:0}
+.co .av{width:34px;height:34px;border-radius:8px;font-size:13px}
+.co-top{display:flex;justify-content:space-between;gap:10px}.co-top b:first-child{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.co-top b:last-child{color:var(--head);white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:var(--line2);margin:6px 0 4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--navy);border-radius:99px;position:relative;overflow:hidden}.bar .lt{position:absolute;inset:0 auto 0 0;background:var(--crit)}
+.co small{font-size:13px;color:var(--mute)}.co em{font-style:normal;color:var(--critt);font-weight:600}
+.sample{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sub);font-size:13px;color:var(--mute)}
 </style>
-<div class="hero"><div class="tilt" id="tilt"><div class="flip" id="flip">
-<div class="card face front" id="next"><p class="h-addr">Loading…</p></div>
-<div class="card face back" id="nextBack" aria-hidden="true"></div>
-</div></div></div>
-<div class="wal-wrap"><button type="button" class="wallet" data-tab="money">
-<span class="w-lbl">Owed to you</span><b class="w-amt" id="t-owed">£0.00</b><span class="w-sub" id="t-owedn">No shifts waiting for pay</span><span class="w-late" id="t-late" hidden></span>
-<span class="coin" aria-hidden="true"><i class="cf">£</i><i class="cb">£</i></span>
-</button></div>
-<div class="minis">
-<div class="mini card"><span class="mi b"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><small>This week</small><b id="t-week">£0.00</b><span id="t-weekn">0 h</span></div>
-<div class="mini card"><span class="mi g"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Booked ahead</small><b id="t-ahead">£0.00</b><span id="t-aheadn">0 shifts</span></div>
-<div class="mini card"><span class="mi n"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><small id="t-monthl">Received</small><b id="t-month">£0.00</b><span>money in</span></div>
+<div class="vh"><h1 id="greet">Good afternoon</h1><p id="greet-sub">Shift Pay</p></div>
+<div class="card sec gs mt" id="getting" hidden>
+<div class="sec-h"><h2>Getting started</h2></div>
+<ol><li>Add your first shift with <b>Add shift</b> (security, food delivery or any other work).</li><li>Open <b>Calendar</b> to see every shift and pay date on its day.</li><li>When money arrives, mark the shift as paid in <b>Payments</b>.</li><li>Download a <b>PDF</b> for any shift, and back up your data from <b>Settings</b> now and then.</li></ol>
+<div class="rowb"><button class="btn navy" type="button" data-add>Add your first shift</button><button class="btn out" type="button" data-sample>Try with sample data</button></div>
 </div>
-<p id="sample" class="sample" hidden>Sample data: these shifts are examples. <button type="button" data-unsample>Remove sample</button></p>
-<div class="cols">
-<div>
-<div class="sec-h"><h2>Today</h2></div><div id="today-list"></div>
-<div class="sec-h"><h2>Coming up</h2><button class="more" type="button" data-tab="shifts">See all</button></div><div id="up-list"></div>
+<p class="sample" id="sample" hidden>Sample data is loaded so you can try the app. <button class="btn out sm" type="button" data-unsample>Remove sample data</button></p>
+<div class="kpis" style="margin-top:14px">
+<div class="card kpi"><small>Owed to you</small><b id="t-owed">£0.00</b><span id="t-owedn">No shifts waiting for pay</span></div>
+<div class="card kpi" id="k-late"><small><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Overdue</small><b id="t-late">£0.00</b><span id="t-laten">Nothing overdue</span></div>
+<div class="card kpi"><small>This week</small><b id="t-week">£0.00</b><span id="t-weekn">0 h</span></div>
+<div class="card kpi"><small id="t-monthl">Received this month</small><b id="t-month">£0.00</b><span>money already in</span></div>
 </div>
-<div>
-<div class="sec-h"><h2>Who owes you</h2><button class="more" type="button" data-tab="money">See all</button></div><div id="co-home"></div>
+<div class="grid2">
+<div class="flipbox"><div class="flip" id="flip"><div class="card sec face" id="next"></div><div class="card sec face back" id="nextBack" aria-hidden="true"></div></div></div>
+<div class="card sec"><div class="sec-h"><h2>Today</h2><button class="link" type="button" data-view="cal">Open calendar</button></div><div id="today-list"></div>
+<div class="sec-h" style="margin-top:14px"><h2>Coming up</h2><button class="link" type="button" data-view="shifts">All shifts</button></div><div id="up-list"></div></div>
+</div>
+<div class="card sec mt"><div class="sec-h"><h2>Your modules</h2></div><p class="muted">Open a module to get started. You can also use the left panel.</p>
+<div class="modgrid">
+<div class="modc"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Calendar</b><span>See every shift, pay date and payment on its day.</span></span><button class="btn navy" type="button" data-view="cal">Open</button></div>
+<div class="modc"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span><b>Shifts</b><span>All shifts, with search, edit and a PDF for each one.</span></span><button class="btn navy" type="button" data-view="shifts">Open</button></div>
+<div class="modc"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg></span><span><b>Payments</b><span>Record of every payment: paid, part paid, pending, overdue.</span></span><button class="btn navy" type="button" data-view="pay">Open</button></div>
+<div class="modc"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>Analytics</b><span>Graphs of earnings, hours, companies and payment speed.</span></span><button class="btn navy" type="button" data-view="stats">Open</button></div>
+</div></div>
+<div class="card sec mt"><div class="sec-h"><h2>Who owes you</h2><button class="link" type="button" data-view="pay">Payment record</button></div><div id="co-home"></div></div>
+</section>
+
+<section id="v-cal" class="view" hidden>
+<style>
+.calwrap{display:grid;gap:14px}@media(min-width:1400px){.calwrap{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
+.calbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.calbar h2{font-size:16px;flex:1;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line2)}.legend span{display:inline-flex;align-items:center;gap:6px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line2);border-radius:0 0 8px 8px;overflow:hidden}
+.wd{background:var(--sub);padding:6px 8px;font-size:13px;color:var(--mute);font-weight:600}
+.cd{display:flex;flex-direction:column;gap:2px;align-items:stretch;min-height:98px;padding:5px;border:0;background:var(--card);text-align:left;font-size:13px;overflow:hidden}
+.cd:hover{background:var(--sub)}.cd.out{background:var(--app);color:var(--mute)}
+.cn{font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cd.today .cn{background:var(--accent);color:#fff}.cd.sel{box-shadow:inset 0 0 0 2px var(--navy)}
+.evs{display:grid;gap:1px}.ce{display:flex;align-items:center;gap:5px;line-height:1.3;white-space:nowrap;overflow:hidden}.ce span{overflow:hidden;text-overflow:ellipsis}
+.more{font-size:13px;color:var(--mute)}
+.cmk{display:flex;gap:3px;flex-wrap:wrap;margin-top:auto}.mk{display:inline-flex;align-items:center;gap:3px;font-size:13px;padding:0 5px;border-radius:4px;line-height:1.5}.mk .ic{width:12px;height:12px}.mk.due{background:var(--warnbg);color:var(--warnt)}.mk.got{background:var(--goodbg);color:var(--goodt)}
+@media(max-width:760px){.cd{min-height:60px;padding:3px}.ce span,.mk .t,.more{display:none}.evs{display:flex;flex-wrap:wrap;gap:3px;padding-left:2px}.ce{gap:0}.mk{padding:0 2px}.cn{width:22px;height:22px}.wd{padding:6px 4px;text-align:center}}
+.dayh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}.dayh h2{font-size:17px}.dayh p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.dsec{font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.drm{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;border:0;background:none;padding:0;text-align:left;width:100%}
+.tm{font-size:13px;line-height:1.3;color:var(--head);font-weight:600}
+</style>
+<div class="vh"><h1>Calendar</h1><p>Every shift, pay date and payment, day by day. Tap a day to see its details.</p></div>
+<div class="calwrap">
+<div class="card">
+<div class="calbar"><button class="sq" type="button" data-cal="prev" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="cal-title">Month</h2><button class="btn out sm" type="button" data-cal="today">Today</button><button class="sq" type="button" data-cal="next" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<div class="legend"><span><i class="dot"></i>Security</span><span><i class="dot d"></i>Food delivery</span><span><i class="dot o"></i>Other work</span><span><i class="mk due"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Pay expected</span><span><i class="mk got"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></i>Money received</span></div>
+<div class="cgrid" id="cal-grid"></div>
+</div>
+<div class="card sec" id="day-panel">
+<div class="dayh"><div><h2 id="day-title">Day</h2><p id="day-sum"></p></div><button class="btn navy sm" type="button" data-add-day><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add shift</button></div>
+<div id="day-body"></div>
 </div>
 </div>
 </section>
 
 <section id="v-shifts" class="view" hidden>
-<style>
-.lift{position:relative;z-index:2;margin-top:-40px}
-.tools{display:grid;gap:10px;padding:12px}
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--tint);border-radius:12px;padding:4px}
-.chips button{min-height:40px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--mute)}
-.chips button[aria-pressed=true]{background:var(--card);color:var(--head);box-shadow:0 2px 6px rgba(0,48,95,.12)}
-.srch{position:relative}.srch .ic{position:absolute;left:14px;top:50%;margin-top:-9px;color:var(--mute)}
-#q{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:1px solid var(--field);background:var(--card);padding:0 14px 0 42px}
-#q:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
-.mh{font-size:16px;margin:22px 0 10px;color:var(--mute)}
-</style>
-<div class="card tools lift">
-<div class="chips" role="group" aria-label="Show shifts"><button type="button" data-f="upcoming" aria-pressed="true">Upcoming</button><button type="button" data-f="done" aria-pressed="false">Done</button><button type="button" data-f="all" aria-pressed="false">All</button></div>
-<div class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search site, company, notes" aria-label="Search shifts" autocomplete="off"></div>
+<div class="vh"><h1>Shifts</h1><p>All your shifts. Tap one to edit it, or download its PDF.</p></div>
+<div class="tools">
+<div class="seg" role="group" aria-label="Show"><button type="button" data-sf="upcoming">Upcoming</button><button type="button" data-sf="done">Done</button><button type="button" data-sf="all">All</button></div>
+<select class="sel" id="st-type" aria-label="Work type"><option value="all">All work types</option><option value="security">Security</option><option value="delivery">Food delivery</option><option value="other">Other work</option></select>
+<div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search site, company, notes" aria-label="Search shifts" autocomplete="off"></div>
 </div>
-<div id="sh-list"></div>
+<div class="card sec"><p class="tsum" id="sh-sum"></p><div class="scroll" id="sh-list"></div></div>
 </section>
 
-<section id="v-money" class="view" hidden>
+<section id="v-pay" class="view" hidden>
 <style>
-.wal-wrap.lift{margin-top:-46px}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;margin-bottom:10px}
-.pr-main{border:0;background:none;padding:0;text-align:left;display:grid;gap:3px;min-height:44px}
-.pr-main b,.pr-main span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pr-main b{font-weight:600}.pr-main span{font-size:14px;color:var(--mute)}
-.pr-main .chip{justify-self:start}
-.pr-end{display:grid;justify-items:end;gap:6px}.pr-end b{font-size:18px;color:var(--head)}
-.sm{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;font-size:14px;border-radius:10px;border:0;background:linear-gradient(135deg,#0b4f8f,#00305f);color:#fff;font-weight:600}.sm .ic{width:15px;height:15px}
-.rc{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 4px;min-height:58px}
-.rc+.rc{border-top:1px solid var(--line)}
-.rc b{font-weight:600}.rc span span{display:block;font-size:14px;color:var(--mute)}.rc>b{color:var(--head);white-space:nowrap}
-.rlist{padding:4px 12px}
+.ptiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:1100px){.ptiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pt{display:grid;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.pt[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.pt small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}.pt b{font-size:18px;color:var(--head)}.pt span{font-size:13px;color:var(--mute)}
 </style>
-<div class="wal-wrap lift"><div class="wallet">
-<span class="w-lbl">Owed to you</span><b class="w-amt" id="m-owed">£0.00</b><span class="w-sub" id="m-sub"></span><span class="w-late" id="m-late" hidden></span>
-<span class="coin" aria-hidden="true"><i class="cf">£</i><i class="cb">£</i></span>
-</div></div>
-<div class="cols">
-<div><div class="sec-h"><h2>Waiting for payment</h2></div><div id="pay-list"></div></div>
-<div><div class="sec-h"><h2>By company</h2></div><div id="co-money"></div>
-<div class="sec-h"><h2>Received</h2></div><div id="got-list"></div></div>
+<div class="vh"><h1>Payment record</h1><p>Every shift and what happened to its pay: paid, part paid, pending, overdue or not due yet.</p></div>
+<div class="ptiles" id="ptiles"></div>
+<div class="tools">
+<select class="sel" id="pm" aria-label="Month"></select>
+<div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" type="search" placeholder="Search site or company" aria-label="Search payments" autocomplete="off"></div>
+<button class="btn out" type="button" id="pay-csv"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Excel</button>
+<button class="btn navy" type="button" id="pay-pdf"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>PDF</button>
+</div>
+<div class="card sec"><p class="tsum" id="pay-sum"></p><div class="scroll" id="pay-list"></div></div>
+</section>
+
+<section id="v-stats" class="view" hidden>
+<style>
+.skpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}@media(max-width:1100px){.skpi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.skpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.charts{display:grid;gap:14px}@media(min-width:1000px){.charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ch-h{font-size:15px}.ch-s{margin:2px 0 12px;color:var(--mute);font-size:13px}
+.cc{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px}
+.cc-y{position:relative;width:52px;height:190px;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}.cc-y span{position:absolute;right:0;transform:translateY(50%);white-space:nowrap}
+.cc-plot{position:relative;height:190px;border-bottom:1px solid var(--line)}
+.cc-g{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}
+.cc-cols{position:absolute;inset:0;display:flex}
+.cc-col{flex:1;position:relative;display:flex;justify-content:center;align-items:flex-end;outline-offset:-2px}
+.cc-col:hover,.cc-col:focus-visible{background:rgba(127,127,127,.08)}
+.cc-stack{width:min(24px,55%);height:100%;display:flex;flex-direction:column-reverse;gap:2px}
+.cc-stack i{display:block;flex:none}.cc-stack i:last-child{border-radius:4px 4px 0 0}
+.cap{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.cc-x{grid-column:2;display:flex}.cc-x span{flex:1;text-align:center;font-size:13px;color:var(--mute);padding-top:4px;white-space:nowrap;overflow:hidden}
+.k-paid{background:var(--good)}.k-pend{background:var(--warn)}.k-late{background:var(--crit)}.k-nv{background:var(--navy)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:13px;color:var(--mute)}.lg span{display:inline-flex;align-items:center;gap:6px}.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sw.s,.sbp.s{background:var(--s1)}.sw.d,.sbp.d{background:var(--s2)}.sw.o,.sbp.o{background:var(--s3)}
+.sb{display:flex;gap:2px;height:28px;margin-top:6px}.sbp{border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:13px;font-weight:700;min-width:4px}.sbp.s{color:#fff}.sbp.d,.sbp.o{color:#191919}
+.hb{display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.hb-l{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hb-t{display:flex;align-items:center;gap:8px}.hb-t i{display:block;height:14px;background:var(--navy);border-radius:0 4px 4px 0;min-width:2px}.hb-t b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tv{margin-top:10px;font-size:13px}.tv summary{cursor:pointer;color:var(--accent);font-weight:600}
+.ins{display:grid;gap:8px;margin:0;padding:0;list-style:none}.ins li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line2);border-radius:8px}.ins .tile{width:32px;height:32px}.ins .tile .ic{width:16px;height:16px}.ins b{display:block}.ins span{color:var(--mute);font-size:13px}
+#tip{position:fixed;z-index:80;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.16);max-width:260px}#tip::first-line{font-weight:700}
+</style>
+<div class="vh"><h1>Analytics</h1><p>Your earnings, hours and payments. All numbers use finished shifts in the period you pick.</p></div>
+<div class="tools"><div class="seg" role="group" aria-label="Period"><button type="button" data-range="m">This month</button><button type="button" data-range="3m">Last 3 months</button><button type="button" data-range="y">This year</button><button type="button" data-range="all">All time</button></div></div>
+<div class="skpi" id="skpi"></div>
+<div class="charts">
+<div class="card sec"><h2 class="ch-h">Earnings by month</h2><p class="ch-s">Split by what happened to the pay. Hover or tap a month for the numbers.</p><div id="ch-month"></div></div>
+<div class="card sec"><h2 class="ch-h">Hours by weekday</h2><p class="ch-s">Which days you work the most.</p><div id="ch-wd"></div></div>
+<div class="card sec"><h2 class="ch-h">Earnings by work type</h2><p class="ch-s">Share of what you earned.</p><div id="ch-type"></div></div>
+<div class="card sec"><h2 class="ch-h">Earnings by company</h2><p class="ch-s">Who pays you the most.</p><div id="ch-co"></div></div>
+</div>
+<div class="card sec mt"><h2 class="ch-h">What stands out</h2><p class="ch-s">Worked out from your records.</p><ul class="ins" id="ins"></ul></div>
+</section>
+
+<section id="v-set" class="view" hidden>
+<style>
+.setg{display:grid;gap:14px}@media(min-width:1000px){.setg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pf{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.pf .av{width:84px;height:84px;font-size:28px}
+.fld{position:relative;display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--ink)}
+.fld input,.fld textarea,.fld select{font-size:16px;font-weight:400;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:7px 12px;background:var(--card);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--mute)}
+.fgrid{display:grid;gap:12px}
+.dlist{display:grid}.ditem{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line2);background:none;text-align:left;padding:8px 2px}.ditem:last-child{border-bottom:0}
+.ditem .tile{width:34px;height:34px}.ditem .tile .ic{width:16px;height:16px}.ditem b{display:block;font-weight:600}.ditem small{display:block;font-size:13px;color:var(--mute)}.ditem.danger b{color:var(--critt)}
+</style>
+<div class="vh"><h1>Settings</h1><p>Your profile, preferences and data.</p></div>
+<div class="setg">
+<div class="card sec"><div class="sec-h"><h2>Profile</h2></div>
+<div class="pf"><span class="av" id="set-av"></span><div class="rowb"><button class="btn navy" type="button" data-photo><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Upload photo</button><button class="btn out" type="button" id="set-photo-rm">Remove photo</button></div></div>
+<div class="fgrid"><label class="fld">Your name<input id="set-name" maxlength="40" autocomplete="name" placeholder="Shown across the app"></label></div>
+<h3 class="dsec" style="margin-top:18px">Preferences</h3>
+<div class="fgrid"><label class="fld">Pay usually comes after (days)<input id="set-gap" type="number" min="0" max="90" inputmode="numeric"></label><label class="fld">Currency symbol<input id="set-cur" maxlength="3" autocomplete="off"></label></div>
+</div>
+<div class="card sec"><div class="sec-h"><h2>Your data</h2></div>
+<div class="dlist">
+<button class="ditem" type="button" id="b-backup"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span><b>Back up data</b><small id="b-last">Not backed up yet</small></span></button>
+<button class="ditem" type="button" id="b-restore"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></span><span><b>Restore from backup</b><small>Load a Shift Pay backup file</small></span></button>
+<button class="ditem" type="button" id="b-pdf"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span><b>All records as PDF</b><small>Every shift and payment in one file</small></span></button>
+<button class="ditem" type="button" id="b-csv"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span><b>Export for Excel</b><small>All shifts as a CSV file</small></span></button>
+<button class="ditem" type="button" id="b-sample"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><span><b id="b-sample-t">Load sample data</b><small id="b-sample-s">Example shifts to try the app</small></span></button>
+<button class="ditem danger" type="button" id="b-wipe"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span><b id="b-wipe-t">Delete all shifts</b><small>Removes every shift from this device</small></span></button>
+</div>
+<p class="muted" style="margin:12px 0 0">Shift Pay 2.0 · Everything is saved on this device only. Back up now and then so nothing is lost.</p>
+</div>
 </div>
 </section>
 </main>
+</div>
+</div>
 
-<nav class="nav" aria-label="Sections">
+<nav class="bnav" aria-label="Sections">
 <style>
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,48,95,.1);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
-.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;background:none;border-radius:12px;font-size:13px;font-weight:600;color:var(--mute)}
-.nav .ic{width:20px;height:20px}
-.nav button[aria-current=page]{color:var(--head);background:var(--tint)}.nav button[aria-current=page] .ic{color:var(--blue)}
-.nav .fab{justify-self:center;width:58px;height:58px;min-height:0;border-radius:50%;margin-top:-30px;background:linear-gradient(135deg,#1e7bc4,#00305f);color:#fff;border:4px solid var(--card);box-shadow:0 10px 20px rgba(0,48,95,.35)}
-.nav .fab .ic{width:24px;height:24px}
-@media(min-width:900px){.nav{left:50%;right:auto;width:520px;transform:translateX(-50%);bottom:16px;border-radius:22px;padding:6px}}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--card);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;border:0;background:none;font-size:13px;color:var(--mute);font-weight:600;border-radius:8px}
+.bnav button[aria-current=page]{color:var(--head);background:var(--sub)}
+.bnav .ic{width:19px;height:19px}
+.bnav .plus{justify-self:center;width:48px;height:48px;min-height:0;border-radius:12px;background:var(--green);color:#fff}.bnav .plus .ic{width:22px;height:22px}
+@media(min-width:960px){.bnav{display:none}}
 </style>
-<button type="button" data-tab="home" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
-<button type="button" data-tab="shifts" aria-current="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Shifts</button>
-<button type="button" class="fab" data-add aria-label="Add shift"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-<button type="button" data-tab="money" aria-current="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h3"/></svg>Money</button>
-<button type="button" data-menu><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<button type="button" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+<button type="button" data-view="cal"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+<button type="button" class="plus" data-add aria-label="Add shift"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" data-view="pay"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg>Payments</button>
+<button type="button" data-view="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
 </nav>
 
-<div class="scrim" id="scrim" hidden data-close-menu></div>
-<aside class="drawer" id="drawer" aria-label="Menu" inert>
+<div class="gate" id="gate" hidden>
 <style>
-.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,24,48,.45)}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(350px,88vw);overflow:auto;background:var(--card);border-radius:0 24px 24px 0;padding:max(14px,env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));transform:perspective(1000px) translateX(-106%) rotateY(22deg);transform-origin:left center;visibility:hidden;transition:transform .45s cubic-bezier(.2,.75,.25,1),visibility 0s .45s}
-.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.75,.25,1);box-shadow:14px 0 40px rgba(0,24,48,.25)}
-.dr-hd{display:flex;align-items:center;gap:10px;min-height:52px}
-.dr-hd .brand{color:var(--head)}
-.dr-card{margin:10px 0 4px;padding:16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#00305f,#0b4f8f 60%,#1e7bc4)}
-.dr-card b{display:block;font-size:20px}.dr-card span{font-size:14px;opacity:.85}
-.dr-h{font-size:15px;color:var(--mute);margin:22px 0 10px}
-.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{background:var(--tint);border-radius:12px;padding:10px 12px}
-.tile small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tile b{display:block;color:var(--head);font-size:17px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.dr-set{display:grid;gap:12px}
-.dr-list{display:grid}
-.dr-item{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;border:0;background:none;text-align:left;padding:8px 2px}
-.dr-item+.dr-item{border-top:1px solid var(--line)}
-.dr-item b{display:block;font-weight:600;color:var(--ink)}.dr-item small{display:block;font-size:13px;color:var(--mute)}
-.dr-item.danger b{color:var(--warn)}
-.dr-foot{margin:20px 0 0;font-size:13px;color:var(--mute)}
+.gate{position:fixed;inset:0;z-index:60;background:#f0f0f0;display:grid;place-items:center;padding:20px;overflow:auto}
+:root[data-theme=dark] .gate{background:var(--app)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gate{background:var(--app)}}
+.gc{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px clamp(20px,6vw,40px) 22px}
+.gc .glogo{display:block;width:84px;height:84px;margin:0 auto 10px}
+.gc h1{text-align:center;font-size:26px}.gc .gs-sub{text-align:center;color:var(--mute);margin:8px 0 20px}
+.gc form{display:grid;gap:14px}
+.gc .fld input{min-height:46px}
+.gph{display:flex;align-items:center;gap:12px}.gph .av{width:52px;height:52px;font-size:18px;background-color:var(--sub);color:var(--mute);border:1px dashed var(--line)}
+.gph .link{color:var(--head);font-weight:700}
+.gc .btn{min-height:48px;font-size:15px}
+.gfoot{text-align:center;font-size:13px;color:var(--mute);margin:16px 0 0;line-height:1.9}
 </style>
-<div class="dr-hd"><span class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="24" rx="7" fill="#e8f1fa"/><path d="M1 10V9a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v1z" fill="#1e7bc4"/><rect x="6" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="19.4" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><circle cx="19" cy="19" r="5.6" fill="#8dc63f"/><path d="M17.3 21.6h4M18 21.6v-3.4a1.6 1.6 0 0 1 3-.8M17 19.3h3" stroke="#00305f" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Shift Pay</span><button type="button" class="ib2" id="dr-x" data-close-menu aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class="dr-card"><span id="dr-hi">Hi there</span><b id="dr-owed">£0.00 owed to you</b><span id="dr-next">No shift booked</span></div>
-<h3 class="dr-h" id="dr-mh">This month</h3>
-<div class="dr-grid" id="dr-month"></div>
-<h3 class="dr-h">All time</h3>
-<div class="dr-grid" id="dr-all"></div>
-<h3 class="dr-h">Settings</h3>
-<div class="dr-set">
-<label class="fld">Your name<input id="s-name" maxlength="30" autocomplete="off" placeholder="Shown on the home screen"></label>
-<label class="fld">Pay usually comes after (days)<input id="s-gap" type="number" min="0" max="90" inputmode="numeric"></label>
-<label class="fld">Currency symbol<input id="s-cur" maxlength="3" autocomplete="off"></label>
+<div class="gc">
+<svg class="glogo" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="24" rx="6" fill="#0b2d5c"/><path d="M1 10V9a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v1z" fill="#0078d4"/><rect x="6" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="19.4" y="1" width="2.6" height="5" rx="1.3" fill="#8dc63f"/><rect x="5" y="14" width="7" height="2.2" rx="1.1" fill="#9fb6d3"/><rect x="5" y="18.5" width="5" height="2.2" rx="1.1" fill="#9fb6d3"/><circle cx="19" cy="19" r="5.6" fill="#8dc63f"/><path d="M17.3 21.6h4M18 21.6v-3.4a1.6 1.6 0 0 1 3-.8M17 19.3h3" stroke="#0b2d5c" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+<h1>Shift Pay</h1>
+<p class="gs-sub">Enter your name to continue</p>
+<form id="gate-f" novalidate>
+<label class="fld">Your name<input id="gate-name" maxlength="40" autocomplete="name" placeholder="Enter your name"></label>
+<div class="fld"><span>Profile photo (optional)</span><div class="gph"><span class="av" id="gate-av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><button class="link" type="button" data-photo>Choose photo</button></div></div>
+<p class="err" id="gate-err" role="alert"></p>
+<button class="btn navy" type="submit">Continue</button>
+</form>
+<p class="gfoot">Version v2.0.0<br>© 2026 Shift Pay · data stays on this device</p>
 </div>
-<h3 class="dr-h">Your data</h3>
-<div class="dr-list">
-<button type="button" class="dr-item" id="m-backup"><span class="mi b"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span><b>Back up data</b><small id="m-last">Not backed up yet</small></span></button>
-<button type="button" class="dr-item" id="m-restore"><span class="mi b"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></span><span><b>Restore from backup</b><small>Load a Shift Pay backup file</small></span></button>
-<button type="button" class="dr-item" id="m-csv"><span class="mi g"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span><b>Export for Excel</b><small>All shifts as a CSV file</small></span></button>
-<button type="button" class="dr-item" id="m-sample"><span class="mi n"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><span><b id="m-sample-t">Load sample data</b><small id="m-sample-s">Example shifts to try the app</small></span></button>
-<button type="button" class="dr-item danger" id="m-wipe"><span class="mi r"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span><b id="m-wipe-t">Delete all data</b><small>Removes every shift from this phone</small></span></button>
 </div>
-<input type="file" id="restore-file" accept=".json,application/json" hidden>
-<p class="dr-foot">Shift Pay 1.0 · Your shifts are saved on this phone only. Back up now and then so nothing is lost.</p>
-</aside>
 
 <dialog id="sheet" aria-labelledby="s-title">
 <style>
-#sheet{border:0;padding:0;background:var(--card);color:var(--ink);width:min(520px,100%);max-width:100%;max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;margin:auto auto 0;overflow:auto}
-@media(min-width:620px){#sheet{border-radius:22px;margin:auto}}
-#sheet::backdrop{background:rgba(0,24,48,.5)}
-.grab{display:block;width:44px;height:5px;border-radius:9px;background:var(--field);margin:10px auto 0}
-#f{padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
-.s-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.s-head h3{font-size:24px}
-.fld{position:relative;display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
-.fld input,.fld textarea{font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:12px;min-height:48px;padding:10px 14px;width:100%;-webkit-appearance:none;appearance:none}
-.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
-.fld input::placeholder,.fld textarea::placeholder{color:var(--mute)}
-.ac{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(0,24,48,.18);overflow:hidden}
-.aci{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border:0;background:none;text-align:left;font-weight:500;color:var(--ink)}
-.aci+.aci{border-top:1px solid var(--line)}.aci.on,.aci:hover{background:var(--tint)}
-.aci .ic{width:15px;height:15px;color:var(--mute)}.aci span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sheet{border:0;padding:0;border-radius:8px;width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+@media(max-width:600px){#sheet{width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:94vh;max-height:94dvh}}
+#sheet::backdrop{background:rgba(0,20,40,.45)}
+.dlg-h{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:6px 6px 6px 14px}
+.dlg-h h3{flex:1;color:#fff;font-size:15px;font-weight:600}.dlg-h button{width:38px;height:38px;display:grid;place-items:center;border:0;background:none;color:#fff;border-radius:6px}.dlg-h button:hover{background:rgba(255,255,255,.15)}
+#f{padding:16px;display:grid;gap:12px}
+.ac{position:absolute;left:0;right:0;top:100%;margin-top:3px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.18);overflow:hidden}
+.aci{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 12px;border:0;background:none;text-align:left;font-weight:400;font-size:14px;color:var(--ink)}
+.aci+.aci{border-top:1px solid var(--line2)}.aci.on,.aci:hover{background:var(--sub)}.aci .ic{color:var(--mute);width:14px;height:14px}.aci span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .row2,.row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row3 .fld:first-child{grid-column:1/-1}
-.grp>p{margin:0 0 6px;font-size:14px;font-weight:700}
-.seg{display:flex;gap:4px;background:var(--tint);border-radius:12px;padding:4px}.seg label{flex:1;position:relative}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;border-radius:9px;font-weight:600;font-size:15px;padding:0 6px;color:var(--mute)}
-.seg input:checked+span{background:linear-gradient(135deg,#0b4f8f,#00305f);color:#fff;box-shadow:0 3px 8px rgba(0,48,95,.25)}
-.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.calc{margin:-4px 0 0;padding:10px 14px;border-radius:12px;background:var(--gtint);font-weight:700;color:var(--head)}.calc:empty{display:none}
-.err{margin:0;color:var(--warn);font-weight:600}.err:empty{display:none}
-.s-btns{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.s-btns .pri{flex:1}
+.grp>p{margin:0 0 5px;font-size:13px;font-weight:700}
+.segr{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}.segr label{flex:1;position:relative}
+.segr input{position:absolute;opacity:0;width:1px;height:1px}
+.segr span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;border-radius:6px;font-weight:600;font-size:13px;padding:0 6px;color:var(--mute)}
+.segr input:checked+span{background:var(--navy);color:#fff}
+.segr input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.calc{margin:-2px 0 0;padding:8px 12px;border-radius:6px;background:var(--sub);border:1px solid var(--line2);font-weight:600;color:var(--head)}.calc:empty{display:none}
+.err{margin:0;color:var(--critt);font-weight:600;font-size:13px}.err:empty{display:none}
+.s-btns{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}.s-btns .navy{flex:1}
 </style>
-<span class="grab" aria-hidden="true"></span>
+<div class="dlg-h"><svg class="ic" viewBox="0 0 24 24" style="color:#8dc63f"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 id="s-title">Add shift</h3><button type="button" id="s-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <form id="f" novalidate>
-<div class="s-head"><h3 id="s-title">Add shift</h3><button type="button" class="ib2" id="s-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class="grp"><p>Work</p><div class="seg"><label><input type="radio" name="type" value="security" checked><span>Security</span></label><label><input type="radio" name="type" value="delivery"><span>Food delivery</span></label></div></div>
-<label class="fld">Company or app<input id="f-company" autocomplete="off" placeholder="e.g. agency name or Uber Eats"></label>
-<label class="fld">Site or zone<input id="f-site" autocomplete="off" placeholder="Where you work"></label>
-<label class="fld">Address or postcode<input id="f-address" autocomplete="off" placeholder="Used for the Maps button"></label>
-<div class="row3"><label class="fld">Date<input type="date" id="f-date"></label><label class="fld">Start<input type="time" id="f-start"></label><label class="fld">End<input type="time" id="f-end"></label></div>
-<div class="grp"><p>Pay</p><div class="seg"><label><input type="radio" name="mode" value="hourly" checked><span>Hourly rate</span></label><label><input type="radio" name="mode" value="fixed"><span>Total amount</span></label></div></div>
-<div class="row2"><label class="fld" id="w-rate"><span>Rate per hour (<span class="cur">£</span>)</span><input type="number" id="f-rate" step="0.01" min="0" inputmode="decimal"></label><label class="fld" id="w-amt" hidden><span>Amount (<span class="cur">£</span>)</span><input type="number" id="f-amount" step="0.01" min="0" inputmode="decimal"></label><label class="fld">Pay expected by<input type="date" id="f-due"></label></div>
+<div class="grp"><p>Work type</p><div class="segr"><label><input type="radio" name="type" value="security" checked><span>Security</span></label><label><input type="radio" name="type" value="delivery"><span>Food delivery</span></label><label><input type="radio" name="type" value="other"><span>Other</span></label></div></div>
+<label class="fld" id="w-tname" hidden><span>Type of work</span><input id="f-tname" autocomplete="off" placeholder="e.g. Warehouse, Cleaning, Retail"></label>
+<label class="fld"><span>Company or app</span><input id="f-company" autocomplete="off" placeholder="e.g. agency name or Uber Eats"></label>
+<label class="fld"><span>Site or zone</span><input id="f-site" autocomplete="off" placeholder="Where you work"></label>
+<label class="fld"><span>Address or postcode</span><input id="f-address" autocomplete="off" placeholder="Used for the Maps button"></label>
+<div class="row3"><label class="fld"><span>Date</span><input type="date" id="f-date"></label><label class="fld"><span>Start</span><input type="time" id="f-start"></label><label class="fld"><span>End</span><input type="time" id="f-end"></label></div>
+<div class="grp"><p>Pay</p><div class="segr"><label><input type="radio" name="mode" value="hourly" checked><span>Hourly rate</span></label><label><input type="radio" name="mode" value="fixed"><span>Total amount</span></label></div></div>
+<div class="row2"><label class="fld" id="w-rate"><span>Rate per hour (<span class="cur">£</span>)</span><input type="number" id="f-rate" step="0.01" min="0" inputmode="decimal"></label><label class="fld" id="w-amt" hidden><span>Amount (<span class="cur">£</span>)</span><input type="number" id="f-amount" step="0.01" min="0" inputmode="decimal"></label><label class="fld"><span>Pay expected by</span><input type="date" id="f-due"></label></div>
 <p class="calc" id="f-calc"></p>
-<div class="grp"><p>Payment</p><div class="seg"><label><input type="radio" name="paid" value="pending" checked><span>Pending</span></label><label><input type="radio" name="paid" value="part"><span>Part paid</span></label><label><input type="radio" name="paid" value="paid"><span>Paid</span></label></div></div>
-<div class="row2" id="w-paid" hidden><label class="fld"><span>Amount received (<span class="cur">£</span>)</span><input type="number" id="f-paidamt" step="0.01" min="0" inputmode="decimal"></label><label class="fld">Received on<input type="date" id="f-paidon"></label></div>
-<label class="fld">Notes<textarea id="f-notes" rows="2" placeholder="Uniform, contact, timesheet…"></textarea></label>
+<div class="grp"><p>Payment</p><div class="segr"><label><input type="radio" name="paid" value="pending" checked><span>Pending</span></label><label><input type="radio" name="paid" value="part"><span>Part paid</span></label><label><input type="radio" name="paid" value="paid"><span>Paid</span></label></div></div>
+<div class="row2" id="w-paid" hidden><label class="fld"><span>Amount received (<span class="cur">£</span>)</span><input type="number" id="f-paidamt" step="0.01" min="0" inputmode="decimal"></label><label class="fld"><span>Received on</span><input type="date" id="f-paidon"></label></div>
+<label class="fld"><span>Notes</span><textarea id="f-notes" rows="2" placeholder="Uniform, contact, timesheet…"></textarea></label>
 <p class="err" id="f-err" role="alert"></p>
-<div class="s-btns"><button type="button" class="btn sec" id="f-del">Delete</button><button type="submit" class="btn pri" id="f-save">Save shift</button></div>
+<div class="s-btns"><button type="button" class="btn red" id="f-del">Delete</button><button type="button" class="btn out" id="f-pdf"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>PDF</button><button type="submit" class="btn navy" id="f-save">Save shift</button></div>
 </form>
 </dialog>
 
+<input type="file" id="photo-file" accept="image/*" hidden>
+<input type="file" id="restore-file" accept=".json,application/json" hidden>
+<div id="tip" role="tooltip" hidden></div>
 <div id="toast" role="status" hidden>
 <style>
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border-radius:14px;background:#00305f;color:#fff;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,24,48,.3)}
-#toast-t{flex:1}#toast button{flex:none;min-height:40px;border:0;border-radius:10px;background:#8dc63f;color:#00305f;font-weight:700;padding:0 14px}
-@media(min-width:900px){#toast{bottom:104px}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:8px 8px 8px 14px;border-radius:8px;background:#0b2d5c;color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast-t{flex:1}#toast button{flex:none;min-height:34px;border:0;border-radius:6px;background:#2fb344;color:#fff;font-weight:700;padding:0 12px}
+@media(min-width:960px){#toast{bottom:24px}}
 </style>
 <span id="toast-t"></span><button type="button" id="toast-u" hidden>Undo</button>
 </div>
@@ -343,30 +453,43 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const okD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const okT=t=>typeof t==='string'&&/^\d{2}:\d{2}$/.test(t);
 const parseD=(s,t)=>{const[y,m,d]=s.split('-').map(Number);const[h,mi]=(okT(t)?t:'00:00').split(':').map(Number);return new Date(y,m-1,d,h,mi)};
-const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fD=s=>{if(!okD(s))return'';const d=parseD(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const fS=s=>{if(!okD(s))return'';const d=parseD(s);return d.getDate()+' '+MON[d.getMonth()]};
-const fH=h=>+h.toFixed(2)+' h';
+const fL=s=>{if(!okD(s))return'';const d=parseD(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const fY=s=>{if(!okD(s))return'';const d=parseD(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const fH=h=>+(+h).toFixed(2)+' h';
 const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diffDays=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
 const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const until=ms=>{const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+' min';const h=Math.floor(m/60);if(h<24)return h+' h'+(m%60?' '+m%60+' min':'');const d=Math.floor(h/24),hr=h%24;return d+' day'+(d>1?'s':'')+(hr?' '+hr+' h':'')};
-const P={shield:'<path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6z"/>',bag:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',go:'<path d="M3 11 21 3l-8 18-2-8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',note:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>',flip:'<path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9"/><path d="M5 3v4h4M19 21v-4h-4"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',check:'<path d="m5 12 5 5 9-10"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'};
+const P={shield:'<path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6z"/>',bag:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',go:'<path d="M3 11 21 3l-8 18-2-8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',note:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>',flip:'<path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9"/><path d="M5 3v4h4M19 21v-4h-4"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',check:'<path d="m5 12 5 5 9-10"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/>',trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
 const I=(n,c='')=>'<svg class="ic '+c+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';
-const typeIcon=r=>r.type==='delivery'?I('bag','t del'):I('shield','t sec');
+const TYPES={security:{l:'Security',c:'',i:'shield'},delivery:{l:'Food delivery',c:'d',i:'bag'},other:{l:'Other work',c:'o',i:'brief'}};
+const tk=r=>TYPES[r.type]?r.type:'security';
+const tLabel=r=>tk(r)==='other'?(String(r.typeName||'').trim()||'Other work'):TYPES[tk(r)].l;
+const dotC=r=>'dot '+TYPES[tk(r)].c;
 
-const KEY='shiftpay.shifts.v1',SKEY='shiftpay.settings.v1';
-let rows=[],S={name:'',gap:7,cur:'£',lastBackup:''},canStore=true;
-let tab='home',filter='upcoming',q='',editing=null,dueAuto=true,dueGap=7;
-const cleanS=o=>{const r={};if(o&&typeof o==='object'){if(typeof o.name==='string')r.name=o.name.slice(0,30);if(num(o.gap)!=null)r.gap=Math.min(90,Math.max(0,Math.round(+o.gap)));if(typeof o.cur==='string'&&o.cur.trim())r.cur=o.cur.trim().slice(0,3);if(okD(o.lastBackup))r.lastBackup=o.lastBackup}return r};
-const cleanRow=x=>x&&typeof x==='object'&&okD(x.date)&&okT(x.start)&&okT(x.end)?{...x,id:typeof x.id==='string'&&x.id?x.id:uid()}:null;
-function loadAll(){try{const r=JSON.parse(localStorage.getItem(KEY)||'[]');rows=Array.isArray(r)?r.map(cleanRow).filter(Boolean):[];S={...S,...cleanS(JSON.parse(localStorage.getItem(SKEY)||'{}'))}}catch(e){canStore=false}}
-function saveRows(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){canStore=false;$('#nostore').hidden=false;return false}}
-function saveS(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
-const money=n=>(S.cur||'£')+(+n||0).toFixed(2);
+const KEY='shiftpay.shifts.v1',SKEY='shiftpay.settings.v1',UKEY='shiftpay.ui.v1';
+const PHOTO=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+let rows=[],S={name:'',gap:7,cur:'£',lastBackup:'',photo:''},canStore=true;
+const now0=new Date();
+let U={view:'home',calY:now0.getFullYear(),calM:now0.getMonth(),sel:ymd(now0),sf:'upcoming',st:'all',pf:'all',pm:'all',range:'3m'};
+let q='',pq='',sq='',editing=null,dueAuto=true,dueGap=7,photoTarget='set',gatePhoto='';
+const cleanS=o=>{const r={};if(o&&typeof o==='object'){if(typeof o.name==='string')r.name=o.name.trim().slice(0,40);if(num(o.gap)!=null)r.gap=Math.min(90,Math.max(0,Math.round(+o.gap)));if(typeof o.cur==='string'&&o.cur.trim())r.cur=o.cur.trim().slice(0,3);if(okD(o.lastBackup))r.lastBackup=o.lastBackup;if(typeof o.photo==='string'&&(o.photo===''||(o.photo.length<600000&&PHOTO.test(o.photo))))r.photo=o.photo}return r};
+const cleanRow=x=>x&&typeof x==='object'&&okD(x.date)&&okT(x.start)&&okT(x.end)?{...x,type:TYPES[x.type]?x.type:'security',id:typeof x.id==='string'&&x.id?x.id:uid()}:null;
+function loadAll(){
+  try{const r=JSON.parse(localStorage.getItem(KEY)||'[]');rows=Array.isArray(r)?r.map(cleanRow).filter(Boolean):[];S={...S,...cleanS(JSON.parse(localStorage.getItem(SKEY)||'{}'))}}catch(e){canStore=false}
+  try{const u=JSON.parse(localStorage.getItem(UKEY)||'{}');if(u&&typeof u==='object'){if(['home','cal','shifts','pay','stats','set'].includes(u.view))U.view=u.view;if(Number.isInteger(u.calY)&&u.calY>1999&&u.calY<2200)U.calY=u.calY;if(Number.isInteger(u.calM)&&u.calM>=0&&u.calM<12)U.calM=u.calM;if(okD(u.sel))U.sel=u.sel;if(['upcoming','done','all'].includes(u.sf))U.sf=u.sf;if(['all','security','delivery','other'].includes(u.st))U.st=u.st;if(['all','paid','part','pend','late','up'].includes(u.pf))U.pf=u.pf;if(typeof u.pm==='string'&&(u.pm==='all'||/^\d{4}-\d{2}$/.test(u.pm)))U.pm=u.pm;if(['m','3m','y','all'].includes(u.range))U.range=u.range}}catch(e){}
+}
+function saveRows(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){toast('Could not save on this device. Storage may be full.');return false}}
+function saveS(){try{localStorage.setItem(SKEY,JSON.stringify(S));return true}catch(e){toast('Could not save settings. The photo may be too large.');return false}}
+function saveU(){try{localStorage.setItem(UKEY,JSON.stringify(U))}catch(e){}}
+const money=n=>(S.cur||'£')+(+n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 const M=n=>esc(money(n));
+const short=n=>{n=+n||0;const c=S.cur||'£';return n>=10000?c+(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+'K':c+Math.round(n).toLocaleString('en-GB')};
 
 function calc(r){
   if(!okD(r.date))return null;
@@ -382,129 +505,242 @@ function calc(r){
   return{st,en,hrs,amt,state,got,owed,late};
 }
 const all=()=>rows.map(r=>({r,c:calc(r)})).filter(x=>x.c);
-
-function chip(r,c){
-  if(c.state==='live')return'<i class="chip on">On now</i>';
-  if(c.state==='upcoming')return'<i class="chip">Booked</i>';
-  if(r.paid==='paid')return'<i class="chip paid">Paid'+(okD(r.paidOn)?' '+esc(fS(r.paidOn)):'')+'</i>';
-  if(c.late)return'<i class="chip late">'+c.late+' day'+(c.late>1?'s':'')+' late</i>';
-  if(r.paid==='part')return'<i class="chip wait">'+M(c.owed)+' left</i>';
-  return'<i class="chip wait">'+(okD(r.payDue)?'Due '+esc(fS(r.payDue)):'Pending')+'</i>';
+function statusOf(r,c){
+  if(c.state==='upcoming')return{k:'up',label:'Upcoming'};
+  if(c.state==='live')return{k:'live',label:'On now'};
+  if(r.paid==='paid')return{k:'paid',label:'Paid'};
+  if(c.late)return{k:'late',label:'Overdue'};
+  if(r.paid==='part')return{k:'part',label:'Part paid'};
+  return{k:'pend',label:'Pending'};
 }
-function rowHTML({r,c}){
-  const d=parseD(r.date),del=r.type==='delivery',est=c.state!=='done'&&del?'≈ ':'';
-  return`<button type="button" class="sh" data-edit="${esc(r.id)}"><span class="dt${del?' del':''}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></span><span class="mid"><b>${esc(r.site||'Shift')}</b><span>${typeIcon(r)}${esc(r.company)}</span><span>${I('clock')}${esc(r.start)}–${esc(r.end)} · ${fH(c.hrs)}</span></span><span class="end"><b>${est}${M(c.amt)}</b>${chip(r,c)}</span></button>`;
+const pk=k=>k==='live'?'up':k;
+function pill(r,c){
+  const s=statusOf(r,c);let t=s.label,ic='clock';
+  if(s.k==='paid'){t='Paid'+(okD(r.paidOn)?' '+fS(r.paidOn):'');ic='check'}
+  else if(s.k==='late'){t=(r.paid==='part'?money(c.owed)+' left · ':'')+c.late+' day'+(c.late>1?'s':'')+' late';ic='alert'}
+  else if(s.k==='part')t=money(c.owed)+' left';
+  else if(s.k==='pend')t=okD(r.payDue)?'Due '+fS(r.payDue):'Pending';
+  else if(s.k==='up')ic='cal';
+  return'<i class="st '+s.k+'">'+I(ic)+esc(t)+'</i>';
 }
-const initials=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+function setAv(el,size){
+  if(!el)return;
+  if(S.photo&&PHOTO.test(S.photo)){el.style.backgroundImage='url("'+S.photo+'")';el.textContent=''}
+  else{el.style.backgroundImage='';el.textContent=(S.name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?'}
+}
+function lrow({r,c}){
+  const d=parseD(r.date),est=c.state!=='done'&&r.mode==='fixed'?'≈ ':'';
+  return`<button type="button" class="lrow" data-edit="${esc(r.id)}"><span class="dbx"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></span><span class="lmid"><b><i class="${dotC(r)}"></i>${esc(r.site||'Shift')}</b><span>${esc(r.company)} · ${esc(tLabel(r))}</span><span>${esc(r.start)}–${esc(r.end)} · ${fH(c.hrs)}</span></span><span class="lend"><b>${est}${M(c.amt)}</b>${pill(r,c)}</span></button>`;
+}
+function totals(A){
+  const now=new Date(),today=ymd(now),mk=today.slice(0,7);
+  const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+7);
+  const T={owed:0,on:0,late:0,lateN:0,ahead:0,an:0,month:0,wk:0,wh:0,wn:0};
+  for(const{r,c}of A){T.owed+=c.owed;if(c.owed>0)T.on++;if(c.late){T.late+=c.owed;T.lateN++}if(c.state!=='done'){T.ahead+=c.amt;T.an++}if(r.paid!=='pending'&&okD(r.paidOn)&&r.paidOn.slice(0,7)===mk)T.month+=c.got;if(c.st>=ws&&c.st<we){T.wk+=c.amt;T.wh+=c.hrs;T.wn++}}
+  T.next=A.filter(x=>x.c.state!=='done').sort((a,b)=>a.c.st-b.c.st)[0]||null;
+  return T;
+}
 function byCompany(A){
   const m=new Map(),today=ymd(new Date());
   for(const{r,c}of A){if(c.owed<=0)continue;const k=(r.company||'').trim()||'No company';const o=m.get(k)||{name:k,owed:0,late:0,n:0,next:''};o.owed+=c.owed;o.n++;if(c.late)o.late+=c.owed;if(okD(r.payDue)&&r.payDue>=today&&(!o.next||r.payDue<o.next))o.next=r.payDue;m.set(k,o)}
   return[...m.values()].sort((a,b)=>b.owed-a.owed);
 }
-function coHTML(list,max){
+const initials=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+function coHTML(list){
   if(!list.length)return'<p class="empty">Nobody owes you anything right now.</p>';
   const top=Math.max(...list.map(o=>o.owed));
-  return list.slice(0,max).map((o,i)=>`<div class="co card"><span class="av a${i%4}">${esc(initials(o.name))}</span><div><div class="co-top"><b>${esc(o.name)}</b><b class="amt">${M(o.owed)}</b></div><div class="bar"><i style="width:${(o.owed/top*100).toFixed(1)}%"><i class="lt" style="width:${(o.late/o.owed*100).toFixed(1)}%"></i></i></div><small>${o.n} unpaid shift${o.n>1?'s':''}${o.next?' · next by '+esc(fS(o.next)):''}${o.late?' · <em>'+M(o.late)+' overdue</em>':''}</small></div></div>`).join('');
+  return list.map(o=>`<div class="co"><span class="av">${esc(initials(o.name))}</span><div><div class="co-top"><b>${esc(o.name)}</b><b>${M(o.owed)}</b></div><div class="bar"><i style="width:${(o.owed/top*100).toFixed(1)}%"><i class="lt" style="width:${(o.late/o.owed*100).toFixed(1)}%"></i></i></div><small>${o.n} unpaid shift${o.n>1?'s':''}${o.next?' · next pay by '+esc(fS(o.next)):''}${o.late?' · <em>'+M(o.late)+' overdue</em>':''}</small></div></div>`).join('');
 }
 
-function renderHero(A){
+function renderChrome(A,T){
+  const today=ymd(new Date()),h=new Date().getHours();
+  $$('.cur').forEach(e=>e.textContent=S.cur||'£');
+  for(const id of['#chip-av','#side-av','#set-av'])setAv($(id));
+  $('#chip-name').textContent=S.name||'You';$('#side-name').textContent=S.name||'You';
+  $('#chip-owed').textContent=money(T.owed);
+  $('#chip-next').textContent=T.next?(T.next.c.state==='live'?'On now':fD(T.next.r.date)+' '+T.next.r.start):'None booked';
+  $('#greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
+  $('#greet-sub').textContent='Shift Pay · '+fL(today)+' · '+T.wn+' shift'+(T.wn==1?'':'s')+' this week'+(T.next?' · next '+(T.next.c.state==='live'?'is on now':'in '+until(T.next.c.st-new Date())):'');
+  $$('[data-view]').forEach(b=>{if(b.closest('.mods,.bnav'))b.setAttribute('aria-current',b.dataset.view===U.view?'page':'false')});
+  const s=sq.trim().toLowerCase();
+  let L=s?A.filter(({r})=>[r.site,r.company,r.address,tLabel(r)].join(' ').toLowerCase().includes(s)).sort((a,b)=>b.c.st-a.c.st):A.filter(x=>x.c.state!=='done').sort((a,b)=>a.c.st-b.c.st);
+  L=L.slice(0,8);
+  $('#side-list').innerHTML=L.length?L.map(({r})=>`<button type="button" class="mrow" data-edit="${esc(r.id)}"><i class="${dotC(r)}"></i><span><b>${esc(r.site||'Shift')}</b><span>${esc(fD(r.date))} · ${esc(r.start)} · ${esc(r.company)}</span></span></button>`).join(''):'<p class="muted" style="margin:6px">'+(s?'No match.':'No upcoming shifts.')+'</p>';
+}
+
+function renderHome(A,T){
+  const now=new Date(),today=ymd(now);
+  $('#getting').hidden=rows.length>0;
+  $('#sample').hidden=!rows.some(r=>r.sample);
+  $('#t-owed').textContent=money(T.owed);$('#t-owedn').textContent=T.on?T.on+' shift'+(T.on==1?'':'s')+' waiting for pay':'No shifts waiting for pay';
+  $('#t-late').textContent=money(T.late);$('#t-laten').textContent=T.lateN?T.lateN+' shift'+(T.lateN==1?'':'s')+' past the pay date':'Nothing overdue';$('#k-late').classList.toggle('alert',T.late>0);
+  $('#t-week').textContent=money(T.wk);$('#t-weekn').textContent=fH(T.wh)+' · '+T.wn+' shift'+(T.wn==1?'':'s');
+  $('#t-monthl').textContent='Received in '+MONL[now.getMonth()];$('#t-month').textContent=money(T.month);
+  renderHero(A,T);
+  const tl=A.filter(x=>x.r.date===today||x.c.state==='live').sort((a,b)=>a.c.st-b.c.st);
+  $('#today-list').innerHTML=tl.length?tl.map(lrow).join(''):'<p class="empty">No shift today.</p>';
+  const up=A.filter(x=>x.c.state==='upcoming'&&x.r.date!==today).sort((a,b)=>a.c.st-b.c.st).slice(0,4);
+  $('#up-list').innerHTML=up.length?up.map(lrow).join(''):'<p class="empty">Nothing else booked yet.</p>';
+  $('#co-home').innerHTML=coHTML(byCompany(A).slice(0,5));
+}
+function renderHero(A,T){
   const F=$('#next'),B=$('#nextBack'),fl=$('#flip');
-  const simple=html=>{fl.classList.remove('on');F.setAttribute('aria-hidden','false');B.setAttribute('aria-hidden','true');F.innerHTML=html;B.innerHTML=''};
-  if(!rows.length)return simple(`<div class="h-top"><span class="pill">${I('spark')}Welcome</span></div><h2 class="h-site">Welcome to Shift Pay</h2><p class="h-addr">Add your shifts and see where to go, what you are owed and when the money should arrive.</p><div class="h-btns" style="margin-top:18px"><button type="button" class="btn pri" data-add>${I('plus')}Add your first shift</button><button type="button" class="btn sec" data-sample>Try with sample data</button></div>`);
-  const fut=A.filter(x=>x.c.state!=='done').sort((a,b)=>a.c.st-b.c.st);
-  const x=fut.find(y=>y.c.state==='live')||fut[0];
-  if(!x)return simple(`<div class="h-top"><span class="pill">${I('cal')}Next shift</span></div><h2 class="h-site">Nothing booked</h2><p class="h-addr">When you get a shift, add it here and it shows with the place and time.</p><div class="h-btns" style="margin-top:18px"><button type="button" class="btn pri" data-add>${I('plus')}Add shift</button></div>`);
-  const{r,c}=x,now=new Date(),del=r.type==='delivery';
+  const simple=h=>{fl.classList.remove('on');F.setAttribute('aria-hidden','false');B.setAttribute('aria-hidden','true');F.innerHTML=h;B.innerHTML=''};
+  const x=T.next;
+  if(!x)return simple(`<div class="nx-top"><span class="tag">${I('cal')}Next shift</span></div><h3 class="nx-site">Nothing booked</h3><p class="nx-addr">When you get a shift, add it and it shows here with the place, time and pay.</p><div class="rowb" style="margin-top:14px"><button type="button" class="btn navy" data-add>${I('plus')}Add shift</button></div>`);
+  const{r,c}=x,now=new Date(),fixed=r.mode==='fixed';
   const when=c.state==='live'?'On now · ends in '+until(c.en-now):'in '+until(c.st-now);
   const mq=encodeURIComponent([r.site,r.address].filter(Boolean).join(', '));
-  const after=fut.find(y=>y!==x);
-  const note=r.notes?`<p class="h-note">${I('note')}<span>${esc(r.notes)}</span></p>`:'';
-  F.innerHTML=`<div class="h-top"><span class="pill${del?' del':''}">${typeIcon(r)}${del?'Food delivery':'Security'}</span><span class="h-when">${esc(when)}</span></div>
-<h2 class="h-site">${esc(r.site||'Shift')}</h2><p class="h-addr">${I('pin')}<span>${esc(r.address||'No address saved')}</span></p>
-<div class="h-facts"><div><span>When</span><b>${esc(fD(r.date))}</b><small>${esc(r.start)} – ${esc(r.end)} · ${fH(c.hrs)}</small></div><div><span>Company</span><b>${esc(r.company)}</b><small>${del?'Delivery':'Security'}</small></div><div><span>Pay</span><b>${del?'≈ ':''}${M(c.amt)}</b><small>${okD(r.payDue)?'expected by '+esc(fS(r.payDue)):'no pay date set'}</small></div></div>
-${note}<div class="h-btns"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=${mq}" target="_blank" rel="noopener">${I('go')}Open in Maps</a><button type="button" class="btn sec" data-flip>${I('flip')}Details</button></div>
-${after?`<p class="h-after">${I('clock')}<span>After that: ${esc(after.r.site)} · ${esc(fD(after.r.date))} at ${esc(after.r.start)}</span></p>`:''}`;
+  const after=A.filter(y=>y.c.state!=='done'&&y!==x).sort((a,b)=>a.c.st-b.c.st)[0];
+  const note=r.notes?`<p class="note">${I('note')}<span>${esc(r.notes)}</span></p>`:'';
+  F.innerHTML=`<div class="nx-top"><span class="tag"><i class="${dotC(r)}"></i>${esc(tLabel(r))}</span><span class="when">${esc(when)}</span></div>
+<h3 class="nx-site">${esc(r.site||'Shift')}</h3><p class="nx-addr">${I('pin')}<span>${esc(r.address||'No address saved')}</span></p>
+<dl class="facts"><div><dt>When</dt><dd>${esc(fD(r.date))}</dd><dd>${esc(r.start)} – ${esc(r.end)} · ${fH(c.hrs)}</dd></div><div><dt>Company</dt><dd>${esc(r.company)}</dd></div><div><dt>Pay</dt><dd>${fixed?'≈ ':''}${M(c.amt)}</dd><dd>${okD(r.payDue)?'expected by '+esc(fS(r.payDue)):'no pay date set'}</dd></div></dl>
+${note}<div class="rowb"><a class="btn navy" href="https://www.google.com/maps/search/?api=1&query=${mq}" target="_blank" rel="noopener">${I('go')}Open in Maps</a><button type="button" class="btn out" data-flip>${I('flip')}Details</button><button type="button" class="btn out" data-pdf="${esc(r.id)}">${I('pdf')}PDF</button></div>
+${after?`<p class="after">${I('clock')}<span>After that: ${esc(after.r.site)} · ${esc(fD(after.r.date))} at ${esc(after.r.start)}</span></p>`:''}`;
   const mine=A.filter(y=>y.r.company===r.company&&y.c.owed>0),owedCo=mine.reduce((s,y)=>s+y.c.owed,0);
-  B.innerHTML=`<div class="h-top"><span class="pill">${I('note')}Shift details</span><button type="button" class="ib2" data-flip aria-label="Show front">${I('flip')}</button></div>
-<h3 class="b-site">${esc(r.site||'Shift')}</h3><p class="h-addr">${esc(r.company)} · ${esc(fD(r.date))}, ${esc(r.start)} – ${esc(r.end)}</p>
-<dl class="kv"><div><dt>Hours</dt><dd>${fH(c.hrs)}</dd></div><div><dt>${r.mode==='fixed'?'Pay type':'Rate'}</dt><dd>${r.mode==='fixed'?'Total amount':M(r.rate)+' / h'}</dd></div><div><dt>${del?'Expected pay':'Pay'}</dt><dd>${M(c.amt)}</dd></div><div><dt>Pay expected</dt><dd>${okD(r.payDue)?esc(fD(r.payDue)):'Not set'}</dd></div><div class="w2"><dt>${esc(r.company)} owes you now</dt><dd>${M(owedCo)}${mine.length?' · '+mine.length+' unpaid shift'+(mine.length>1?'s':''):''}</dd></div></dl>
-${note}<div class="h-btns"><button type="button" class="btn pri" data-edit="${esc(r.id)}">${I('edit')}Edit shift</button><button type="button" class="btn sec" data-flip>Back</button></div>`;
+  B.innerHTML=`<div class="nx-top"><span class="tag">${I('note')}Shift details</span><button type="button" class="ib" style="margin-left:auto" data-flip aria-label="Show front">${I('flip')}</button></div>
+<h3 class="nx-site" style="font-size:20px">${esc(r.site||'Shift')}</h3><p class="nx-addr">${esc(r.company)} · ${esc(fL(r.date))}</p>
+<dl class="kv"><div><dt>Hours</dt><dd>${fH(c.hrs)}</dd></div><div><dt>${fixed?'Pay type':'Rate'}</dt><dd>${fixed?'Total amount':M(r.rate)+' / h'}</dd></div><div><dt>${fixed?'Expected pay':'Pay'}</dt><dd>${M(c.amt)}</dd></div><div><dt>Pay expected</dt><dd>${okD(r.payDue)?esc(fD(r.payDue)):'Not set'}</dd></div><div class="w2"><dt>${esc(r.company)} owes you now</dt><dd>${M(owedCo)}${mine.length?' · '+mine.length+' unpaid shift'+(mine.length>1?'s':''):''}</dd></div></dl>
+${note}<div class="rowb"><button type="button" class="btn navy" data-edit="${esc(r.id)}">${I('edit')}Edit shift</button><button type="button" class="btn out" data-flip>Back</button></div>`;
+}
+
+function renderCal(A){
+  const y=U.calY,m=U.calM,first=new Date(y,m,1),off=(first.getDay()+6)%7,today=ymd(new Date());
+  $('#cal-title').textContent=MONL[m]+' '+y;
+  const map=k=>{const o={};for(const x of A){const v=x.r[k];if(okD(v))(o[v]=o[v]||[]).push(x)}return o};
+  const bd=map('date'),bdue=map('payDue'),bpay=map('paidOn');
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<div class="wd">'+w+'</div>').join('');
+  for(let i=0;i<42;i++){
+    const d=new Date(y,m,1-off+i),ds=ymd(d),out=d.getMonth()!==m;
+    const sh=(bd[ds]||[]).slice().sort((a,b)=>a.c.st-b.c.st),due=(bdue[ds]||[]).filter(x=>x.r.paid!=='paid'),got=(bpay[ds]||[]).filter(x=>x.r.paid!=='pending'&&x.c.got>0);
+    const evs=sh.slice(0,3).map(x=>`<span class="ce" title="${esc(x.r.start+'–'+x.r.end+' '+x.r.site+' · '+x.r.company)}"><i class="${dotC(x.r)}"></i><span>${esc(x.r.start)} ${esc(x.r.site)}</span></span>`).join('')+(sh.length>3?`<span class="more">+${sh.length-3} more</span>`:'');
+    const mk=(due.length?`<span class="mk due">${I('clock')}<span class="t">${due.length>1?due.length+' pays due':'Pay due'}</span></span>`:'')+(got.length?`<span class="mk got">${I('check')}<span class="t">Paid</span></span>`:'');
+    const lbl=fL(ds)+(sh.length?', '+sh.length+' shift'+(sh.length>1?'s':''):'')+(due.length?', pay expected':'')+(got.length?', money received':'');
+    h+=`<button type="button" class="cd${out?' out':''}${ds===today?' today':''}${ds===U.sel?' sel':''}" data-day="${ds}" aria-label="${esc(lbl)}"><span class="cn">${d.getDate()}</span><span class="evs">${evs}</span><span class="cmk">${mk}</span></button>`;
+  }
+  $('#cal-grid').innerHTML=h;
+  const ds=U.sel,sh=(bd[ds]||[]).slice().sort((a,b)=>a.c.st-b.c.st),due=(bdue[ds]||[]).filter(x=>x.r.paid!=='paid'),got=(bpay[ds]||[]).filter(x=>x.r.paid!=='pending'&&x.c.got>0);
+  $('#day-title').textContent=fL(ds);
+  const hrs=sh.reduce((s,x)=>s+x.c.hrs,0),amt=sh.reduce((s,x)=>s+x.c.amt,0);
+  $('#day-sum').textContent=sh.length?sh.length+' shift'+(sh.length>1?'s':'')+' · '+fH(hrs)+' · '+money(amt):'No shifts on this day';
+  let b='<h3 class="dsec">Shifts</h3>'+(sh.length?sh.map(({r,c})=>`<div class="drow"><button type="button" class="drm" data-edit="${esc(r.id)}"><span class="tm">${esc(r.start)}<br>${esc(r.end)}</span><span class="lmid"><b><i class="${dotC(r)}"></i>${esc(r.site||'Shift')}</b><span>${esc(r.company)} · ${esc(tLabel(r))} · ${fH(c.hrs)}</span><span>${esc(r.address||'')}</span></span><span class="lend"><b>${M(c.amt)}</b>${pill(r,c)}</span></button><span class="acts"><button type="button" class="ib" data-pdf="${esc(r.id)}" aria-label="Download PDF" title="Download PDF">${I('pdf')}</button></span></div>`).join(''):'<p class="empty">No shifts on this day.</p>');
+  b+='<h3 class="dsec">Pay expected</h3>'+(due.length?due.map(({r,c})=>`<div class="drow"><button type="button" class="drm" data-edit="${esc(r.id)}"><span class="tm">${esc(fS(r.date))}</span><span class="lmid"><b><i class="${dotC(r)}"></i>${esc(r.site)}</b><span>${esc(r.company)} · shift on ${esc(fD(r.date))}</span></span><span class="lend"><b>${M(c.state==='done'?c.owed:c.amt)}</b>${pill(r,c)}</span></button>${c.owed>0?`<span class="acts"><button type="button" class="btn navy sm" data-pay="${esc(r.id)}">Mark paid</button></span>`:'<span></span>'}</div>`).join(''):'<p class="empty">No pay expected on this day.</p>');
+  b+='<h3 class="dsec">Money received</h3>'+(got.length?got.map(({r,c})=>`<div class="drow"><button type="button" class="drm" data-edit="${esc(r.id)}"><span class="tm">${esc(fS(r.date))}</span><span class="lmid"><b><i class="${dotC(r)}"></i>${esc(r.site)}</b><span>${esc(r.company)} · ${r.paid==='part'?'part payment':'paid in full'}</span></span><span class="lend"><b>${M(c.got)}</b><i class="st paid">${I('check')}Received</i></span></button><span></span></div>`).join(''):'<p class="empty">No money received on this day.</p>');
+  $('#day-body').innerHTML=b;
+}
+
+function renderShifts(A){
+  $$('[data-sf]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sf===U.sf)));
+  $('#st-type').value=U.st;
+  const s=q.trim().toLowerCase();
+  let L=A.filter(x=>U.sf==='all'||(U.sf==='done'?x.c.state==='done':x.c.state!=='done'));
+  if(U.st!=='all')L=L.filter(x=>tk(x.r)===U.st);
+  if(s)L=L.filter(({r})=>[r.site,r.company,r.address,r.notes,tLabel(r)].join(' ').toLowerCase().includes(s));
+  L.sort((a,b)=>U.sf==='upcoming'?a.c.st-b.c.st:b.c.st-a.c.st);
+  const hrs=L.reduce((t,x)=>t+x.c.hrs,0),amt=L.reduce((t,x)=>t+x.c.amt,0);
+  $('#sh-sum').innerHTML=`<span><b>${L.length}</b> shift${L.length==1?'':'s'}</span><span><b>${fH(hrs)}</b></span><span><b>${M(amt)}</b> in pay</span>`;
+  if(!L.length){$('#sh-list').innerHTML='<p class="empty">'+(s?'No shifts match your search.':U.sf==='upcoming'?'No upcoming shifts. Use Add shift when you get one.':'No shifts here yet.')+'</p>';return}
+  $('#sh-list').innerHTML='<table class="tbl stack"><thead><tr><th>Date</th><th>Time</th><th>Work</th><th>Site and company</th><th class="num">Hours</th><th class="num">Pay</th><th>Payment</th><th><span hidden>Actions</span></th></tr></thead><tbody>'+L.map(({r,c})=>`<tr class="click" data-edit="${esc(r.id)}"><td data-l="Date">${esc(fD(r.date))}</td><td data-l="Time">${esc(r.start)}–${esc(r.end)}</td><td data-l="Work"><span class="tw"><i class="${dotC(r)}"></i>${esc(tLabel(r))}</span></td><td data-l="Site"><b>${esc(r.site)}</b><span class="sub">${esc(r.company)}</span></td><td data-l="Hours" class="num">${fH(c.hrs)}</td><td data-l="Pay" class="num">${c.state!=='done'&&r.mode==='fixed'?'≈ ':''}${M(c.amt)}</td><td data-l="Payment">${pill(r,c)}</td><td data-l=""><span class="acts"><button type="button" class="ib" data-pdf="${esc(r.id)}" aria-label="Download PDF" title="Download PDF">${I('pdf')}</button><button type="button" class="ib" data-edit="${esc(r.id)}" aria-label="Edit shift" title="Edit">${I('edit')}</button></span></td></tr>`).join('')+'</tbody></table>';
+}
+
+const PF=[['all','All shifts','note'],['paid','Paid','check'],['part','Part paid','clock'],['pend','Pending','clock'],['late','Overdue','alert'],['up','Not due yet','cal']];
+function payBase(A){const s=pq.trim().toLowerCase();return A.filter(({r})=>(U.pm==='all'||r.date.slice(0,7)===U.pm)&&(!s||[r.site,r.company,tLabel(r)].join(' ').toLowerCase().includes(s)))}
+function payList(A){return payBase(A).filter(({r,c})=>U.pf==='all'||pk(statusOf(r,c).k)===U.pf).sort((a,b)=>b.c.st-a.c.st)}
+function renderPay(A){
+  const months=[...new Set(A.map(x=>x.r.date.slice(0,7)))].sort().reverse();
+  if(U.pm!=='all'&&!months.includes(U.pm))U.pm='all';
+  $('#pm').innerHTML='<option value="all">All months</option>'+months.map(mm=>{const[yy,mo]=mm.split('-');return`<option value="${mm}">${MONL[+mo-1]} ${yy}</option>`}).join('');$('#pm').value=U.pm;
+  const base=payBase(A),agg={};for(const[k]of PF)agg[k]={n:0,v:0};
+  for(const{r,c}of base){const k=pk(statusOf(r,c).k);agg.all.n++;agg.all.v+=c.amt;agg[k].n++;agg[k].v+=k==='paid'?c.got:k==='up'?c.amt:c.owed}
+  const sub={all:'total pay',paid:'received',part:'still to come',pend:'waiting',late:'overdue',up:'booked ahead'};
+  $('#ptiles').innerHTML=PF.map(([k,l,ic])=>`<button type="button" class="pt" data-pf="${k}" aria-pressed="${U.pf===k}"><small>${I(ic)}${l}</small><b>${agg[k].n}</b><span>${M(agg[k].v)} ${sub[k]}</span></button>`).join('');
+  const L=payList(A);
+  const tA=L.reduce((t,x)=>t+x.c.amt,0),tG=L.reduce((t,x)=>t+x.c.got,0),tO=L.reduce((t,x)=>t+x.c.owed,0);
+  $('#pay-sum').innerHTML=`<span><b>${L.length}</b> shift${L.length==1?'':'s'}</span><span>Pay <b>${M(tA)}</b></span><span>Received <b>${M(tG)}</b></span><span>Still owed <b>${M(tO)}</b></span>`;
+  if(!L.length){$('#pay-list').innerHTML='<p class="empty">Nothing here for this filter.</p>';return}
+  $('#pay-list').innerHTML='<table class="tbl stack"><thead><tr><th>Date</th><th>Shift</th><th>Work</th><th class="num">Pay</th><th class="num">Received</th><th class="num">Balance</th><th>Status</th><th>Pay date</th><th><span hidden>Actions</span></th></tr></thead><tbody>'+L.map(({r,c})=>`<tr class="click" data-edit="${esc(r.id)}"><td data-l="Date">${esc(fY(r.date))}</td><td data-l="Shift"><b>${esc(r.site)}</b><span class="sub">${esc(r.company)}</span></td><td data-l="Work"><span class="tw"><i class="${dotC(r)}"></i>${esc(tLabel(r))}</span></td><td data-l="Pay" class="num">${M(c.amt)}</td><td data-l="Received" class="num">${c.got?M(c.got):'–'}</td><td data-l="Balance" class="num">${c.state==='done'?M(c.owed):'–'}</td><td data-l="Status">${pill(r,c)}</td><td data-l="Pay date">${r.paid!=='pending'&&okD(r.paidOn)?'Paid '+esc(fS(r.paidOn)):okD(r.payDue)?'Expected '+esc(fS(r.payDue)):'Not set'}</td><td data-l=""><span class="acts">${c.owed>0?`<button type="button" class="btn navy sm" data-pay="${esc(r.id)}">Mark paid</button>`:''}<button type="button" class="ib" data-pdf="${esc(r.id)}" aria-label="Download PDF" title="Download PDF">${I('pdf')}</button></span></td></tr>`).join('')+'</tbody></table>';
+}
+
+const niceMax=v=>{if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+function colChart(cols,keys,fmt,lbls){
+  const top=niceMax(Math.max(0,...cols.map(c=>c.vals.reduce((a,b)=>a+b,0))));
+  const tot=cols.map(c=>c.vals.reduce((a,b)=>a+b,0)),mx=tot.indexOf(Math.max(...tot)),last=cols.length-1;
+  let h='<div class="cc"><div class="cc-y">'+[0,.5,1].map(f=>`<span style="bottom:${f*100}%">${esc(fmt(top*f,true))}</span>`).join('')+'</div><div class="cc-plot">'+[.5,1].map(f=>`<i class="cc-g" style="bottom:${f*100}%"></i>`).join('')+'<div class="cc-cols">';
+  cols.forEach((c,i)=>{
+    const segs=c.vals.map((v,j)=>v>0?`<i class="k-${keys[j]}" style="height:max(2px,calc(${(v/top*100).toFixed(3)}% - 2px))"></i>`:'').join('');
+    const tip=fmt(tot[i])+' · '+c.full+'\n'+c.vals.map((v,j)=>lbls[j]+': '+fmt(v)).join('\n');
+    const cap=tot[i]>0&&(i===mx||i===last)&&cols.length<=12?`<span class="cap" style="bottom:calc(${(tot[i]/top*100).toFixed(2)}% + 4px)">${esc(fmt(tot[i],true))}</span>`:'';
+    h+=`<div class="cc-col" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip.replace(/\n/g,', '))}"><div class="cc-stack">${segs}</div>${cap}</div>`;
+  });
+  return h+'</div></div><div class="cc-x">'+cols.map(c=>'<span>'+esc(c.label)+'</span>').join('')+'</div></div>';
+}
+function tableView(head,rowsArr){return'<details class="tv"><summary>Show as table</summary><div class="scroll"><table class="tbl"><thead><tr>'+head.map((t,i)=>'<th'+(i?' class="num"':'')+'>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rowsArr.map(rw=>'<tr>'+rw.map((v,i)=>'<td'+(i?' class="num"':'')+'>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'}
+function inRange(ds){
+  const now=new Date(),t=ymd(now);if(ds>t)return false;
+  if(U.range==='all')return true;if(U.range==='m')return ds.slice(0,7)===t.slice(0,7);if(U.range==='y')return ds.slice(0,4)===t.slice(0,4);
+  return ds>=ymd(new Date(now.getFullYear(),now.getMonth()-2,1));
+}
+function renderStats(A){
+  $$('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===U.range)));
+  const D=A.filter(x=>x.c.state==='done'&&inRange(x.r.date)),now=new Date();
+  const E=D.reduce((s,x)=>s+x.c.amt,0),R=D.reduce((s,x)=>s+x.c.got,0),O=D.reduce((s,x)=>s+x.c.owed,0),Hh=D.reduce((s,x)=>s+x.c.hrs,0);
+  const k=(l,v,s)=>`<div class="card kpi"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+  $('#skpi').innerHTML=k('Earned',M(E),'from finished shifts')+k('Received',M(R),E?Math.round(R/E*100)+'% of earned':'nothing yet')+k('Still owed',M(O),'not paid yet')+k('Hours',esc(fH(Hh)),'worked')+k('Average per hour',Hh?M(E/Hh):'–','all work types')+k('Shifts',D.length,'finished');
+  let first=new Date(now.getFullYear(),now.getMonth()-2,1);
+  if(U.range==='m')first=new Date(now.getFullYear(),now.getMonth(),1);else if(U.range==='y')first=new Date(now.getFullYear(),0,1);
+  else if(U.range==='all'){const mn=D.reduce((m,x)=>x.r.date<m?x.r.date:m,ymd(now));const f=parseD(mn);first=new Date(f.getFullYear(),f.getMonth(),1);const cap=new Date(now.getFullYear(),now.getMonth()-11,1);if(first<cap)first=cap}
+  const months=[];for(let d=new Date(first);d<=now;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(d);
+  const mc=months.map(d=>{const key=ymd(d).slice(0,7),inM=D.filter(x=>x.r.date.slice(0,7)===key);return{label:MON[d.getMonth()],full:MONL[d.getMonth()]+' '+d.getFullYear(),vals:[inM.reduce((s,x)=>s+x.c.got,0),inM.reduce((s,x)=>s+(x.c.late?0:x.c.owed),0),inM.reduce((s,x)=>s+(x.c.late?x.c.owed:0),0)]}});
+  const fm=(v,sh)=>sh?short(v):money(v);
+  $('#ch-month').innerHTML=D.length?colChart(mc,['paid','pend','late'],fm,['Paid','Pending','Overdue'])+'<div class="lg"><span><i class="sw k-paid"></i>'+I('check')+'Paid</span><span><i class="sw k-pend"></i>'+I('clock')+'Pending</span><span><i class="sw k-late"></i>'+I('alert')+'Overdue</span></div>'+tableView(['Month','Paid','Pending','Overdue','Total'],mc.map(c=>[c.full,...c.vals.map(v=>money(v)),money(c.vals.reduce((a,b)=>a+b,0))])):'<p class="empty">No finished shifts in this period.</p>';
+  const wd=[0,0,0,0,0,0,0];for(const x of D)wd[(x.c.st.getDay()+6)%7]+=x.c.hrs;
+  const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],WDL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const fh=(v,sh)=>sh?Math.round(v)+' h':fH(v);
+  $('#ch-wd').innerHTML=D.length?colChart(wd.map((v,i)=>({label:WD[i],full:WDL[i],vals:[v]})),['nv'],fh,['Hours'])+tableView(['Day','Hours'],wd.map((v,i)=>[WDL[i],fH(v)])):'<p class="empty">No finished shifts in this period.</p>';
+  const ty=[['security','s','Security'],['delivery','d','Food delivery'],['other','o','Other work']].map(([t,c,l])=>({c,l,v:D.filter(x=>tk(x.r)===t).reduce((s,x)=>s+x.c.amt,0)}));
+  $('#ch-type').innerHTML=E?'<div class="sb" role="img" aria-label="'+esc(ty.map(p=>p.l+' '+money(p.v)).join(', '))+'">'+ty.filter(p=>p.v>0).map(p=>{const pc=p.v/E*100;return`<div class="sbp ${p.c}" style="flex:${p.v} 1 0" tabindex="0" data-tip="${esc(money(p.v)+' · '+Math.round(pc)+'%\n'+p.l)}">${pc>=12?Math.round(pc)+'%':''}</div>`}).join('')+'</div><div class="lg">'+ty.map(p=>`<span><i class="sw ${p.c}"></i>${esc(p.l)} · ${M(p.v)}</span>`).join('')+'</div>'+tableView(['Work type','Earned','Share'],ty.map(p=>[p.l,money(p.v),Math.round(p.v/E*100)+'%'])):'<p class="empty">No finished shifts in this period.</p>';
+  const cm=new Map();for(const x of D){const n=(x.r.company||'').trim()||'No company';cm.set(n,(cm.get(n)||0)+x.c.amt)}
+  let cl=[...cm.entries()].sort((a,b)=>b[1]-a[1]);if(cl.length>6){const rest=cl.slice(5).reduce((s,e)=>s+e[1],0);cl=[...cl.slice(0,5),['Other companies',rest]]}
+  const cmax=Math.max(1,...cl.map(e=>e[1]));
+  $('#ch-co').innerHTML=cl.length?cl.map(([n,v])=>`<div class="hb"><span class="hb-l" title="${esc(n)}">${esc(n)}</span><span class="hb-t"><i style="width:calc((100% - 90px) * ${(v/cmax).toFixed(4)})" tabindex="0" data-tip="${esc(money(v)+'\n'+n)}"></i><b>${M(v)}</b></span></div>`).join('')+tableView(['Company','Earned'],cl.map(([n,v])=>[n,money(v)])):'<p class="empty">No finished shifts in this period.</p>';
+  const ins=[];
+  if(D.length){
+    const rate=new Map();for(const x of D){const n=(x.r.company||'').trim();if(!n)continue;const o=rate.get(n)||{e:0,h:0};o.e+=x.c.amt;o.h+=x.c.hrs;rate.set(n,o)}
+    const best=[...rate.entries()].filter(e=>e[1].h>0).sort((a,b)=>b[1].e/b[1].h-a[1].e/a[1].h)[0];
+    if(best)ins.push(['star','Best pay per hour: '+best[0],money(best[1].e/best[1].h)+' per hour on average']);
+    const bi=wd.indexOf(Math.max(...wd));if(wd[bi]>0)ins.push(['cal','Busiest day: '+WDL[bi],fH(wd[bi])+' worked on '+WDL[bi]+'s in this period']);
+    const pd=D.filter(x=>x.r.paid==='paid'&&okD(x.r.paidOn));
+    if(pd.length){const avg=pd.reduce((s,x)=>s+diffDays(x.r.date,x.r.paidOn),0)/pd.length;const ot=pd.filter(x=>!okD(x.r.payDue)||x.r.paidOn<=x.r.payDue).length;ins.push(['clock','Pay arrives after '+Math.round(avg)+' day'+(Math.round(avg)==1?'':'s')+' on average',Math.round(ot/pd.length*100)+'% of paid shifts were paid on time'])}
+    const lt=D.filter(x=>x.c.late).sort((a,b)=>b.c.late-a.c.late)[0];
+    if(lt)ins.push(['alert','Longest overdue: '+lt.r.company,money(lt.c.owed)+' for '+lt.r.site+', '+lt.c.late+' day'+(lt.c.late>1?'s':'')+' late']);
+    else ins.push(['check','Nothing overdue','Every finished shift in this period is paid or not yet due']);
+  }
+  const T=totals(A);if(T.an)ins.push(['trend','Booked ahead: '+money(T.ahead),T.an+' upcoming shift'+(T.an==1?'':'s')+' still to work']);
+  $('#ins').innerHTML=ins.length?ins.map(([ic,b,s])=>`<li><span class="tile">${I(ic)}</span><span><b>${esc(b)}</b><span>${esc(s)}</span></span></li>`).join(''):'<li><span class="tile">'+I('note')+'</span><span><b>No records yet</b><span>Add shifts and this fills in by itself.</span></span></li>';
+}
+
+function renderSet(){
+  for(const[id,v]of[['#set-name',S.name],['#set-gap',S.gap],['#set-cur',S.cur]])if(document.activeElement!==$(id))$(id).value=v;
+  $('#set-photo-rm').hidden=!S.photo;
+  $('#b-last').textContent=S.lastBackup?'Last backup '+fL(S.lastBackup):'Not backed up yet';
+  const hs=rows.some(r=>r.sample);$('#b-sample-t').textContent=hs?'Remove sample data':'Load sample data';$('#b-sample-s').textContent=hs?'Clears the example shifts':'Example shifts to try the app';
 }
 
 function render(){
-  const A=all(),now=new Date(),today=ymd(now),mk=today.slice(0,7);
-  $('#today').textContent=fD(today);
-  $$('.cur').forEach(e=>e.textContent=S.cur||'£');
-  $$('.coin i').forEach(e=>{e.textContent=S.cur||'£';e.style.fontSize=(S.cur||'£').length>1?'17px':''});
-  renderHero(A);
-  const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+7);
-  const T={owed:0,on:0,late:0,ahead:0,an:0,month:0,wk:0,wh:0,wn:0};
-  for(const{r,c}of A){T.owed+=c.owed;if(c.owed>0)T.on++;if(c.late)T.late+=c.owed;if(c.state!=='done'){T.ahead+=c.amt;T.an++}if(r.paid!=='pending'&&okD(r.paidOn)&&r.paidOn.slice(0,7)===mk)T.month+=c.got;if(c.st>=ws&&c.st<we){T.wk+=c.amt;T.wh+=c.hrs;T.wn++}}
-  const fut=A.filter(x=>x.c.state!=='done').sort((a,b)=>a.c.st-b.c.st)[0];
-  $('#hello').textContent=S.name?'Hi, '+S.name:'Hi there';
-  $('#hello-sub').textContent=!rows.length?'Your shifts and pay in one place.':T.wn+' shift'+(T.wn==1?'':'s')+' this week'+(fut?' · next '+(fut.c.state==='live'?'is on now':'in '+until(fut.c.st-now)):'');
-  const ow=T.on?T.on+' shift'+(T.on==1?'':'s')+' waiting for pay':'No shifts waiting for pay';
-  $('#t-owed').textContent=money(T.owed);$('#t-owedn').textContent=ow;$('#m-owed').textContent=money(T.owed);
-  for(const id of['#t-late','#m-late']){$(id).hidden=!T.late;$(id).textContent=money(T.late)+' overdue'}
-  $('#m-sub').textContent=ow+' · '+money(T.month)+' received in '+MONL[now.getMonth()];
-  $('#t-week').textContent=money(T.wk);$('#t-weekn').textContent=fH(T.wh)+' · '+T.wn+' shift'+(T.wn==1?'':'s');
-  $('#t-ahead').textContent=money(T.ahead);$('#t-aheadn').textContent=T.an+' shift'+(T.an==1?'':'s');
-  $('#t-monthl').textContent='Received in '+MON[now.getMonth()];$('#t-month').textContent=money(T.month);
-  $('#sample').hidden=!rows.some(r=>r.sample);
-  const tl=A.filter(x=>x.r.date===today||x.c.state==='live').sort((a,b)=>a.c.st-b.c.st);
-  $('#today-list').innerHTML=tl.length?tl.map(rowHTML).join(''):'<p class="empty">No shift today.</p>';
-  const up=A.filter(x=>x.c.state==='upcoming'&&x.r.date!==today).sort((a,b)=>a.c.st-b.c.st).slice(0,5);
-  $('#up-list').innerHTML=up.length?up.map(rowHTML).join(''):'<p class="empty">Nothing else booked yet.</p>';
-  const cos=byCompany(A);$('#co-home').innerHTML=coHTML(cos,4);$('#co-money').innerHTML=coHTML(cos,99);
-  renderShifts(A);
-  const wait=A.filter(x=>x.c.owed>0).sort((a,b)=>(a.r.payDue||'9').localeCompare(b.r.payDue||'9'));
-  $('#pay-list').innerHTML=wait.length?wait.map(({r,c})=>`<div class="pr card"><button type="button" class="pr-main" data-edit="${esc(r.id)}"><b>${esc(r.site)}</b><span>${esc(r.company)} · ${esc(fD(r.date))}</span>${chip(r,c)}</button><div class="pr-end"><b>${M(c.owed)}</b><button type="button" class="sm" data-pay="${esc(r.id)}">${I('check')}Mark paid</button></div></div>`).join(''):'<p class="empty">Every finished shift is paid.</p>';
-  const got=A.filter(x=>x.r.paid!=='pending'&&x.c.got>0).sort((a,b)=>(b.r.paidOn||'').localeCompare(a.r.paidOn||'')).slice(0,30);
-  $('#got-list').innerHTML=got.length?'<div class="card rlist">'+got.map(({r,c})=>`<button type="button" class="rc" data-edit="${esc(r.id)}"><span class="mi g">${I('check')}</span><span><b>${esc(r.site)}</b><span>${esc(r.company)} · ${r.paid==='part'?'part paid':'paid'}${okD(r.paidOn)?' '+esc(fS(r.paidOn)):''}</span></span><b>${M(c.got)}</b></button>`).join('')+'</div>':'<p class="empty">No payments recorded yet.</p>';
-  renderDrawer(A,T,fut);
+  const A=all(),T=totals(A);
+  renderChrome(A,T);renderHome(A,T);renderCal(A);renderShifts(A);renderPay(A);renderStats(A);renderSet();
 }
-function renderShifts(A){
-  const s=q.trim().toLowerCase();
-  let L=A.filter(x=>filter==='all'||(filter==='done'?x.c.state==='done':x.c.state!=='done'));
-  if(s)L=L.filter(({r})=>[r.site,r.company,r.address,r.notes].join(' ').toLowerCase().includes(s));
-  L.sort((a,b)=>filter==='upcoming'?a.c.st-b.c.st:b.c.st-a.c.st);
-  if(!L.length){$('#sh-list').innerHTML='<p class="empty" style="margin-top:16px">'+(s?'No shifts match your search.':filter==='upcoming'?'No upcoming shifts. Tap + when you get one.':'No shifts here yet.')+'</p>';return}
-  let out='',m='';
-  for(const x of L){const k=MONL[x.c.st.getMonth()]+' '+x.c.st.getFullYear();if(k!==m){m=k;out+='<h3 class="mh">'+k+'</h3>'}out+=rowHTML(x)}
-  $('#sh-list').innerHTML=out;
+function go(v){
+  U.view=v;saveU();
+  for(const x of['home','cal','shifts','pay','stats','set'])$('#v-'+x).hidden=x!==v;
+  $$('[data-view]').forEach(b=>{if(b.closest('.mods,.bnav'))b.setAttribute('aria-current',b.dataset.view===v?'page':'false')});
+  side(false);window.scrollTo(0,0);
 }
-const tile=(l,v)=>'<div class="tile"><small>'+l+'</small><b>'+v+'</b></div>';
-function renderDrawer(A,T,fut){
-  const now=new Date(),mk=ymd(now).slice(0,7),m={n:0,h:0,e:0},t={n:0,h:0,e:0},co=new Map();
-  for(const{r,c}of A){if(c.state!=='done')continue;t.n++;t.h+=c.hrs;t.e+=c.amt;const k=(r.company||'').trim();if(k)co.set(k,(co.get(k)||0)+c.amt);if(r.date.slice(0,7)===mk){m.n++;m.h+=c.hrs;m.e+=c.amt}}
-  const top=[...co.entries()].sort((a,b)=>b[1]-a[1])[0];
-  $('#dr-hi').textContent=S.name?'Hi, '+S.name:'Hi there';
-  $('#dr-owed').textContent=money(T.owed)+' owed to you';
-  $('#dr-next').textContent=fut?'Next: '+(fut.r.site||'shift')+' · '+fD(fut.r.date)+' at '+fut.r.start:'No shift booked';
-  $('#dr-mh').textContent=MONL[now.getMonth()]+' '+now.getFullYear();
-  $('#dr-month').innerHTML=tile('Shifts done',m.n)+tile('Hours',+m.h.toFixed(1))+tile('Earned',M(m.e))+tile('Received',M(T.month));
-  $('#dr-all').innerHTML=tile('Shifts done',t.n)+tile('Hours',+t.h.toFixed(1))+tile('Earned',M(t.e))+tile('Top company',top?esc(top[0]):'None yet');
-  for(const[id,v]of[['#s-name',S.name],['#s-gap',S.gap],['#s-cur',S.cur]])if(document.activeElement!==$(id))$(id).value=v;
-  $('#m-last').textContent=S.lastBackup?'Last backup '+fD(S.lastBackup):'Not backed up yet';
-  const hasS=rows.some(r=>r.sample);$('#m-sample-t').textContent=hasS?'Remove sample data':'Load sample data';$('#m-sample-s').textContent=hasS?'Clears the example shifts':'Example shifts to try the app';
-}
-
-function go(t){
-  tab=t;for(const v of['home','shifts','money'])$('#v-'+v).hidden=v!==t;
-  $$('.nav [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));
-  $('#hd').classList.toggle('home',t==='home');$('#hd-hi').hidden=t!=='home';$('#hd-title').hidden=t==='home';$('#hd-title').textContent=t==='shifts'?'Shifts':'Money';
-  window.scrollTo(0,0);
-}
-function menu(open){
-  const d=$('#drawer');d.classList.toggle('open',open);d.inert=!open;$('#scrim').hidden=!open;
-  if(open)setTimeout(()=>{try{$('#dr-x').focus({preventScroll:true})}catch(e){}},60);
-}
+function side(open){const s=$('#side');s.classList.toggle('open',open);$('#scrim').hidden=!open;if(matchMedia('(max-width:959px)').matches)s.inert=!open;else s.inert=false}
 
 let tT=0,undoFn=null;
-function toast(msg,undo){
-  $('#toast-t').textContent=msg;undoFn=undo||null;$('#toast-u').hidden=!undo;$('#toast').hidden=false;
-  clearTimeout(tT);tT=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000);
-}
+function toast(msg,undo){$('#toast-t').textContent=msg;undoFn=undo||null;$('#toast-u').hidden=!undo;$('#toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000)}
 function commit(msg,prev){saveRows();render();if(msg)toast(msg,prev?()=>{rows=prev;saveRows();render()}:null)}
 
 const setR=(n,v)=>{const el=document.querySelector('#f input[name="'+n+'"][value="'+v+'"]');if(el)el.checked=true};
@@ -512,21 +748,22 @@ const getR=n=>(document.querySelector('#f input[name="'+n+'"]:checked')||{}).val
 const err=t=>{$('#f-err').textContent=t};
 function sync(){
   const mode=getR('mode'),paid=getR('paid');
+  $('#w-tname').hidden=getR('type')!=='other';
   $('#w-rate').hidden=mode!=='hourly';$('#w-amt').hidden=mode!=='fixed';$('#w-paid').hidden=paid==='pending';
   const d=$('#f-date').value,s=$('#f-start').value,e=$('#f-end').value;let t='';
   if(okD(d)&&okT(s)&&okT(e)){const c=calc({date:d,start:s,end:e,mode,rate:$('#f-rate').value,amount:$('#f-amount').value});t=mode==='hourly'?fH(c.hrs)+' × '+money($('#f-rate').value)+' = '+money(c.amt):fH(c.hrs)+' · '+money(c.amt);$('#f-paidamt').placeholder=(+c.amt).toFixed(2)}
   $('#f-calc').textContent=t;
 }
-
 function suggest(field,typed){
   const t=(typed||'').trim().toLowerCase(),co=$('#f-company').value.trim().toLowerCase(),site=$('#f-site').value.trim().toLowerCase();
-  const sorted=[...rows].sort((a,b)=>(b.updated||0)-(a.updated||0)||String(b.date).localeCompare(String(a.date)));
+  const src=field==='typeName'?rows.filter(r=>r.type==='other'):rows;
+  const sorted=[...src].sort((a,b)=>(b.updated||0)-(a.updated||0)||String(b.date).localeCompare(String(a.date)));
   const sc=new Map(),N=sorted.length||1;
   sorted.forEach((r,i)=>{const v=String(r[field]||'').trim();if(!v)return;let s=(sc.get(v)||0)+1;if(!sc.has(v))s+=(N-i)/N;if(field==='site'&&co&&String(r.company||'').trim().toLowerCase()===co)s+=50;if(field==='address'&&site&&String(r.site||'').trim().toLowerCase()===site)s+=50;sc.set(v,s)});
   let L=[...sc.entries()];
   if(t)L=L.filter(([v])=>{const l=v.toLowerCase();return l.includes(t)&&l!==t});
   L.sort((a,b)=>(t?(b[0].toLowerCase().startsWith(t)-a[0].toLowerCase().startsWith(t)):0)||b[1]-a[1]);
-  return L.slice(0,5).map(x=>x[0]);
+  return L.slice(0,6).map(x=>x[0]);
 }
 function setupAC(sel,field){
   const inp=$(sel),box=document.createElement('div');box.className='ac';box.id=sel.slice(1)+'-ac';box.setAttribute('role','listbox');box.hidden=true;
@@ -540,35 +777,35 @@ function setupAC(sel,field){
   box.addEventListener('click',e=>{const b=e.target.closest('.aci');if(b)pick(+b.dataset.i)});
   inp.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;[...box.children].forEach((c,i)=>c.classList.toggle('on',i===act))}else if(e.key==='Enter'&&act>=0){e.preventDefault();pick(act)}else if(e.key==='Escape'){e.preventDefault();hide()}});
 }
-setupAC('#f-company','company');setupAC('#f-site','site');setupAC('#f-address','address');
+setupAC('#f-company','company');setupAC('#f-site','site');setupAC('#f-address','address');setupAC('#f-tname','typeName');
 
 let delArm=0;
-function openSheet(id){
+function openSheet(id,date){
   editing=id?rows.find(r=>r.id===id)||null:null;
-  const r=editing||{type:'security',date:ymd(new Date()),start:'09:00',end:'17:00',mode:'hourly',paid:'pending'};
+  const r=editing||{type:'security',date:okD(date)?date:ymd(new Date()),start:'09:00',end:'17:00',mode:'hourly',paid:'pending'};
   $('#s-title').textContent=editing?'Edit shift':'Add shift';
-  setR('type',r.type==='delivery'?'delivery':'security');setR('mode',r.mode==='fixed'?'fixed':'hourly');setR('paid',['part','paid'].includes(r.paid)?r.paid:'pending');
-  $('#f-company').value=r.company||'';$('#f-site').value=r.site||'';$('#f-address').value=r.address||'';
+  setR('type',tk(r));setR('mode',r.mode==='fixed'?'fixed':'hourly');setR('paid',['part','paid'].includes(r.paid)?r.paid:'pending');
+  $('#f-tname').value=r.typeName||'';$('#f-company').value=r.company||'';$('#f-site').value=r.site||'';$('#f-address').value=r.address||'';
   $('#f-date').value=r.date||'';$('#f-start').value=r.start||'';$('#f-end').value=r.end||'';
   $('#f-rate').value=r.rate??'';$('#f-amount').value=r.amount??'';
   dueGap=S.gap??7;dueAuto=!editing;$('#f-due').value=editing?(r.payDue||''):addDays(r.date,dueGap);
   $('#f-paidamt').value=r.paidAmount??'';$('#f-paidon').value=r.paidOn||'';$('#f-notes').value=r.notes||'';
-  $('#f-del').hidden=!editing;$('#f-del').textContent='Delete';clearTimeout(delArm);delArm=0;err('');
-  sync();
+  $('#f-del').hidden=!editing;$('#f-pdf').hidden=!editing;$('#f-del').textContent='Delete';clearTimeout(delArm);delArm=0;err('');
+  sync();side(false);
   const d=$('#sheet');try{d.showModal()}catch(e){d.setAttribute('open','')}
   d.scrollTop=0;
 }
 function closeSheet(){const d=$('#sheet');try{d.close()}catch(e){d.removeAttribute('open')}editing=null}
-
 function save(e){
   e.preventDefault();
-  const mode=getR('mode'),paid=getR('paid');
-  const b={type:getR('type'),company:$('#f-company').value.trim(),site:$('#f-site').value.trim(),address:$('#f-address').value.trim(),date:$('#f-date').value,start:$('#f-start').value,end:$('#f-end').value,mode,rate:mode==='hourly'?num($('#f-rate').value):null,amount:mode==='fixed'?num($('#f-amount').value):null,payDue:$('#f-due').value||'',paid,paidAmount:paid==='pending'?null:num($('#f-paidamt').value),paidOn:paid==='pending'?'':($('#f-paidon').value||ymd(new Date())),notes:$('#f-notes').value.trim(),sample:editing?!!editing.sample:false,updated:Date.now()};
+  const mode=getR('mode'),paid=getR('paid'),type=getR('type');
+  const b={type,typeName:type==='other'?$('#f-tname').value.trim():'',company:$('#f-company').value.trim(),site:$('#f-site').value.trim(),address:$('#f-address').value.trim(),date:$('#f-date').value,start:$('#f-start').value,end:$('#f-end').value,mode,rate:mode==='hourly'?num($('#f-rate').value):null,amount:mode==='fixed'?num($('#f-amount').value):null,payDue:$('#f-due').value||'',paid,paidAmount:paid==='pending'?null:num($('#f-paidamt').value),paidOn:paid==='pending'?'':($('#f-paidon').value||ymd(new Date())),notes:$('#f-notes').value.trim(),sample:editing?!!editing.sample:false,updated:Date.now()};
+  if(type==='other'&&!b.typeName){err('Please write the type of work, for example Warehouse.');$('#f-tname').focus();return}
   if(!b.company||!b.site||!okD(b.date)||!okT(b.start)||!okT(b.end)){err('Please fill in company, site, date, start and end.');return}
   if(paid==='paid'&&b.paidAmount==null)b.paidAmount=Math.round(calc(b).amt*100)/100;
-  const prev=rows,was=editing;
-  b.id=was?was.id:uid();
+  const prev=rows,was=editing;b.id=was?was.id:uid();
   rows=was?rows.map(x=>x.id===was.id?b:x):[...rows,b];
+  if(!was){const d=parseD(b.date);U.sel=b.date;U.calY=d.getFullYear();U.calM=d.getMonth();saveU()}
   closeSheet();commit(was?'Shift updated':'Shift added',was?prev:null);
 }
 function markPaid(id){
@@ -582,44 +819,212 @@ function sampleRows(){
   const ap={type:'security',company:'Apex Event Security',mode:'hourly',rate:13.5,amount:null};
   const ue={type:'delivery',company:'Uber Eats',site:'City centre zone',address:'Market Square, Cambridge',start:'11:30',end:'15:30',mode:'fixed',rate:null};
   const dr={type:'delivery',company:'Deliveroo',site:'Mill Road zone',address:'Mill Road, Cambridge',start:'17:00',end:'21:00',mode:'fixed',rate:null};
-  const mk=(o,date,due,x={})=>({paid:'pending',paidAmount:null,paidOn:'',notes:'',...o,date,payDue:due,...x,id:uid(),sample:true,updated:now});
+  const wh={type:'other',typeName:'Warehouse picking',company:'Prime Staffing',site:'Kings Hedges depot',address:'Kings Hedges Road, Cambridge',start:'07:00',end:'15:00',mode:'hourly',rate:11.9,amount:null};
+  const mk=(o,date,due,x={})=>({paid:'pending',paidAmount:null,paidOn:'',notes:'',typeName:'',...o,date,payDue:due,...x,id:uid(),sample:true,updated:now});
   const ce={...ap,site:'Corn Exchange concert',address:'Wheeler Street, Cambridge',start:'17:00',end:'23:30'},tm={...ap,site:'Town centre market',address:"Parker's Piece, Cambridge"};
-  return[mk(sg,D(-10),D(-3),{paid:'paid',paidAmount:151.2,paidOn:D(-3)}),mk(sg,D(-7),D(4)),mk(ce,D(-9),D(-2),{notes:'Timesheet sent'}),mk({...tm,start:'10:00',end:'18:00'},D(-14),D(-5),{paid:'part',paidAmount:60,paidOn:D(-5),notes:'Rest still to come'}),mk({...ue,amount:58.4},D(-5),D(2)),mk({...dr,amount:46.75},D(-3),D(3)),mk({...ue,start:'12:00',end:'16:00',amount:61.2},D(-2),D(2)),mk({...dr,amount:52.3},D(-12),D(-4),{paid:'paid',paidAmount:52.3,paidOn:D(-4)}),mk(sg,D(0),D(11),{notes:'Bring hi-vis and SIA badge'}),mk({...dr,amount:45},D(1),D(9)),mk({...tm,start:'14:00',end:'22:00'},D(4),D(13),{notes:'Report to Gate B'}),mk(sg,D(5),D(18)),mk({...ue,amount:55},D(6),D(16))];
+  return[mk(sg,D(-62),D(-55),{paid:'paid',paidAmount:151.2,paidOn:D(-55)}),mk({...ue,amount:63.1},D(-48),D(-42),{paid:'paid',paidAmount:63.1,paidOn:D(-42)}),mk(wh,D(-40),D(-33),{paid:'paid',paidAmount:95.2,paidOn:D(-31)}),mk(sg,D(-33),D(-26),{paid:'paid',paidAmount:151.2,paidOn:D(-26)}),mk({...dr,amount:49.5},D(-27),D(-21),{paid:'paid',paidAmount:49.5,paidOn:D(-21)}),
+    mk(sg,D(-10),D(-3),{paid:'paid',paidAmount:151.2,paidOn:D(-3)}),mk(sg,D(-7),D(4)),mk(ce,D(-9),D(-2),{notes:'Timesheet sent'}),mk({...tm,start:'10:00',end:'18:00'},D(-14),D(-5),{paid:'part',paidAmount:60,paidOn:D(-5),notes:'Rest still to come'}),mk({...ue,amount:58.4},D(-5),D(2)),mk({...dr,amount:46.75},D(-3),D(3)),mk({...ue,start:'12:00',end:'16:00',amount:61.2},D(-2),D(2)),mk({...dr,amount:52.3},D(-12),D(-4),{paid:'paid',paidAmount:52.3,paidOn:D(-4)}),mk(wh,D(-6),D(-1)),
+    mk(sg,D(0),D(11),{notes:'Bring hi-vis and SIA badge'}),mk({...dr,amount:45},D(1),D(9)),mk(wh,D(3),D(10)),mk({...tm,start:'14:00',end:'22:00'},D(4),D(13),{notes:'Report to Gate B'}),mk(sg,D(5),D(18)),mk({...ue,amount:55},D(6),D(16))];
 }
 function loadSample(){const prev=rows;rows=[...rows.filter(r=>!r.sample),...sampleRows()];commit('Sample shifts added',prev)}
 function removeSample(){const prev=rows;rows=rows.filter(r=>!r.sample);commit('Sample shifts removed',prev)}
 
-async function shareOrDownload(name,text,type){
-  let file=null;try{file=new File([text],name,{type})}catch(e){}
+async function shareOrDownload(name,data,type){
+  let blob=data instanceof Blob?data:new Blob([data],{type}),file=null;
+  try{file=new File([blob],name,{type})}catch(e){}
   try{if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true}}catch(e){if(e&&e.name==='AbortError')return false}
-  try{const u=URL.createObjectURL(file||new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);return true}catch(e){toast('This browser blocked the file');return false}
+  try{const u=URL.createObjectURL(file||blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000);return true}catch(e){toast('This browser blocked the file');return false}
 }
 async function backup(){
-  const ok=await shareOrDownload('shift-pay-backup-'+ymd(new Date())+'.json',JSON.stringify({app:'Shift Pay',version:1,exported:Date.now(),settings:S,shifts:rows}),'application/json');
+  const ok=await shareOrDownload('shift-pay-backup-'+ymd(new Date())+'.json',JSON.stringify({app:'Shift Pay',version:2,exported:Date.now(),settings:S,shifts:rows}),'application/json');
   if(ok){S.lastBackup=ymd(new Date());saveS();render();toast('Backup file ready')}
 }
-function exportCSV(){
-  const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const L=[['Date','Day','Type','Company','Site','Address','Start','End','Hours','Rate','Amount','Payment','Received','Paid on','Expected by','Notes'].join(',')];
-  for(const{r,c}of all().sort((a,b)=>a.c.st-b.c.st))L.push([r.date,DOW[c.st.getDay()],r.type==='delivery'?'Delivery':'Security',r.company,r.site,r.address,r.start,r.end,+c.hrs.toFixed(2),r.mode==='hourly'?(r.rate??''):'',c.amt.toFixed(2),r.paid==='paid'?'Paid':r.paid==='part'?'Part paid':'Pending',c.got?c.got.toFixed(2):'',r.paidOn||'',r.payDue||'',r.notes||''].map(q).join(','));
+function exportCSV(list){
+  const qq=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=[['Date','Day','Work type','Company','Site','Address','Start','End','Hours','Rate','Pay','Status','Received','Balance','Paid on','Expected by','Notes'].join(',')];
+  for(const{r,c}of list.slice().sort((a,b)=>a.c.st-b.c.st))L.push([r.date,DOW[c.st.getDay()],tLabel(r),r.company,r.site,r.address,r.start,r.end,+c.hrs.toFixed(2),r.mode==='hourly'?(r.rate??''):'',c.amt.toFixed(2),statusOf(r,c).label,c.got?c.got.toFixed(2):'',c.state==='done'?c.owed.toFixed(2):'',r.paidOn||'',r.payDue||'',r.notes||''].map(qq).join(','));
   shareOrDownload('shift-pay-'+ymd(new Date())+'.csv','﻿'+L.join('\r\n'),'text/csv');
 }
 
+/* ---- PDF (built here, no internet needed) ---- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+function PDF(){
+  const W=595.28,H=841.89,pages=[],imgs=[];let c=null;
+  const WIN={'–':150,'—':151,'‘':145,'’':146,'“':147,'”':148,'•':149,'€':128,'…':133,'≈':126,'×':215};
+  const enc=s=>{let o='';for(const ch of String(s??'')){const k=ch.codePointAt(0);o+=WIN[ch]!=null?String.fromCharCode(WIN[ch]):(k>=32&&k<127)||(k>=160&&k<256)?ch:k===10||k===9?' ':'?'}return o};
+  const pe=s=>enc(s).replace(/[\\()]/g,m=>'\\'+m);
+  const col=h=>{h=String(h).replace('#','');return[0,2,4].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3)).join(' ')};
+  const f=n=>(+n).toFixed(2);
+  const cw=(k,b)=>k>=32&&k<=126?(b?HB:HW)[k-32]:k===133?1000:k===183||k===150?(k===150?556:278):556;
+  const width=(s,size,bold)=>{let w=0;for(const ch of enc(s))w+=cw(ch.charCodeAt(0),bold);return w*size/1000};
+  const jdim=b=>{let i=2;while(i+9<b.length){if(b.charCodeAt(i)!==255)return null;const m=b.charCodeAt(i+1),L=b.charCodeAt(i+2)*256+b.charCodeAt(i+3);if(m>=192&&m<=207&&m!==196&&m!==200&&m!==204)return{h:b.charCodeAt(i+5)*256+b.charCodeAt(i+6),w:b.charCodeAt(i+7)*256+b.charCodeAt(i+8),n:b.charCodeAt(i+9)};i+=2+L}return null};
+  const api={W,H,width,
+    page(){c=[];pages.push(c);return api},
+    count:()=>pages.length,
+    go(i){c=pages[i];return api},
+    rect(x,y,w,h,fill){c.push(`${col(fill)} rg ${f(x)} ${f(H-y-h)} ${f(w)} ${f(h)} re f`);return api},
+    rr(x,y,w,h,r,fill){const Y=H-y-h,k=r*.5523;c.push(`${col(fill)} rg ${f(x+r)} ${f(Y)} m ${f(x+w-r)} ${f(Y)} l ${f(x+w-r+k)} ${f(Y)} ${f(x+w)} ${f(Y+r-k)} ${f(x+w)} ${f(Y+r)} c ${f(x+w)} ${f(Y+h-r)} l ${f(x+w)} ${f(Y+h-r+k)} ${f(x+w-r+k)} ${f(Y+h)} ${f(x+w-r)} ${f(Y+h)} c ${f(x+r)} ${f(Y+h)} l ${f(x+r-k)} ${f(Y+h)} ${f(x)} ${f(Y+h-r+k)} ${f(x)} ${f(Y+h-r)} c ${f(x)} ${f(Y+r)} l ${f(x)} ${f(Y+r-k)} ${f(x+r-k)} ${f(Y)} ${f(x+r)} ${f(Y)} c f`);return api},
+    line(x1,y1,x2,y2,color,lw=.6){c.push(`${col(color)} RG ${lw} w ${f(x1)} ${f(H-y1)} m ${f(x2)} ${f(H-y2)} l S`);return api},
+    text(x,y,s,o={}){const size=o.size||10,b=!!o.bold;let xx=x;if(o.align==='right')xx=x-width(s,size,b);else if(o.align==='center')xx=x-width(s,size,b)/2;c.push(`BT /${b?'F2':'F1'} ${size} Tf ${col(o.color||'#1f2328')} rg ${f(xx)} ${f(H-y)} Td (${pe(s)}) Tj ET`);return api},
+    fit(s,maxW,size,bold){s=String(s??'');if(width(s,size,bold)<=maxW)return s;while(s.length&&width(s+'…',size,bold)>maxW)s=s.slice(0,-1);return s+'…'},
+    wrap(s,maxW,size,bold){const out=[];for(const para of String(s??'').split(/\n/)){let line='';for(const w of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(width(t,size,bold)<=maxW)line=t;else{if(line)out.push(line);line=width(w,size,bold)>maxW?api.fit(w,maxW,size,bold):w}}out.push(line)}return out},
+    avatar(url,x,y,s){if(!/^data:image\/jpeg;base64,/.test(url||''))return false;let bin;try{bin=atob(url.split(',')[1])}catch(e){return false}const dm=jdim(bin);if(!dm)return false;let id=imgs.findIndex(i=>i.bin===bin);if(id<0){imgs.push({bin,...dm});id=imgs.length-1}const r=s/2,cx=x+r,cy=H-y-r,k=r*.5523;c.push(`q ${f(cx+r)} ${f(cy)} m ${f(cx+r)} ${f(cy+k)} ${f(cx+k)} ${f(cy+r)} ${f(cx)} ${f(cy+r)} c ${f(cx-k)} ${f(cy+r)} ${f(cx-r)} ${f(cy+k)} ${f(cx-r)} ${f(cy)} c ${f(cx-r)} ${f(cy-k)} ${f(cx-k)} ${f(cy-r)} ${f(cx)} ${f(cy-r)} c ${f(cx+k)} ${f(cy-r)} ${f(cx+r)} ${f(cy-k)} ${f(cx+r)} ${f(cy)} c W n ${f(s)} 0 0 ${f(s)} ${f(x)} ${f(H-y-s)} cm /Im${id} Do Q`);return true},
+    blob(){
+      const objs=[null,null],add=o=>{objs.push(o);return objs.length};
+      const f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+      const ims=imgs.map(im=>add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /${im.n===1?'DeviceGray':'DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bin.length} >>\nstream\n`+im.bin+'\nendstream'));
+      const res=`<< /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >>${ims.length?' /XObject << '+ims.map((id,i)=>`/Im${i} ${id} 0 R`).join(' ')+' >>':''} >>`;
+      const kids=pages.map(p=>{const s=p.join('\n'),cid=add(`<< /Length ${s.length} >>\nstream\n${s}\nendstream`);return add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources ${res} /Contents ${cid} 0 R >>`)});
+      objs[0]='<< /Type /Catalog /Pages 2 0 R >>';objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+      let out='%PDF-1.4\n%âãÏÓ\n';const offs=[];
+      objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+      const xr=out.length;
+      out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
+      const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+      return new Blob([bytes],{type:'application/pdf'});
+    }};
+  return api;
+}
+const SBG={paid:'#e7f6ea',live:'#e7f6ea',pend:'#fff3d6',part:'#fff3d6',late:'#fdecec',up:'#eef1f5'},SFG={paid:'#0a7d1c',live:'#0a7d1c',pend:'#8a5a00',part:'#8a5a00',late:'#b42318',up:'#57606a'};
+const nowStr=()=>{const d=new Date();return fY(ymd(d))+', '+pad(d.getHours())+':'+pad(d.getMinutes())};
+function pdfHead(d,title,sub){
+  const W=d.W,M=40;
+  d.rect(0,0,W,92,'#0b2d5c').rect(0,92,W,4,'#8dc63f');
+  d.text(M,42,'Shift Pay',{size:21,bold:true,color:'#ffffff'}).text(M,62,title,{size:11,color:'#c9d8ea'});
+  if(sub)d.text(M,78,d.fit(sub,300,9),{size:9,color:'#9fb6d3'});
+  const ph=S.photo&&d.avatar(S.photo,W-M-48,22,48),rx=W-M-(ph?60:0);
+  if(S.name)d.text(rx,42,d.fit(S.name,220,12,true),{size:12,bold:true,color:'#ffffff',align:'right'});
+  d.text(rx,58,'Made '+nowStr(),{size:9,color:'#c9d8ea',align:'right'});
+}
+function pdfFoot(d){const n=d.count();for(let i=0;i<n;i++){d.go(i);d.line(40,d.H-40,d.W-40,d.H-40,'#d0d7de',.6);d.text(40,d.H-26,'Shift Pay · made on this device from the details entered by the user',{size:8,color:'#57606a'});d.text(d.W-40,d.H-26,'Page '+(i+1)+' of '+n,{size:8,color:'#57606a',align:'right'})}}
+const slug=s=>String(s||'shift').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'shift';
+function pdfShift(id){
+  const r=rows.find(x=>x.id===id);if(!r)return;const c=calc(r);if(!c)return;
+  const d=PDF().page(),W=d.W,M=40,s=statusOf(r,c);
+  pdfHead(d,'Shift record',S.name?'Prepared for '+S.name:'');
+  let y=130;
+  d.text(M,y,d.fit(r.site||'Shift',W-2*M-170,18,true),{size:18,bold:true,color:'#0b2d5c'});
+  d.text(W-M,y,money(c.amt),{size:18,bold:true,color:'#0b2d5c',align:'right'});
+  y+=18;d.text(M,y,d.fit((r.company||'')+' · '+tLabel(r),W-2*M-170,10.5),{size:10.5,color:'#57606a'});
+  const bt=s.label,bw=d.width(bt,9,true)+18;d.rr(W-M-bw,y-11,bw,16,8,SBG[s.k]).text(W-M-bw/2,y+1,bt,{size:9,bold:true,color:SFG[s.k],align:'center'});
+  y+=20;d.line(M,y,W-M,y,'#d0d7de',.8);y+=4;
+  const next=parseD(r.date,r.end)<=parseD(r.date,r.start);
+  const kv=[['Date',fL(r.date)],['Time',r.start+' – '+r.end+(next?' (ends next day)':'')],['Hours',fH(c.hrs)],['Work type',tLabel(r)],['Company or app',r.company],['Site or zone',r.site],['Address',r.address||'Not saved'],['Pay',r.mode==='fixed'?'Total amount for the shift':money(r.rate)+' per hour'],['Amount',money(c.amt)+(c.state!=='done'&&r.mode==='fixed'?' (expected)':'')],['Payment status',s.label],['Received',c.got?money(c.got):'Nothing yet'],['Balance',c.state==='done'?money(c.owed):'Not due yet'],['Pay expected by',okD(r.payDue)?fL(r.payDue):'Not set'],['Paid on',r.paid!=='pending'&&okD(r.paidOn)?fL(r.paidOn):'Not paid yet']];
+  if(r.notes)kv.push(['Notes',r.notes]);
+  kv.forEach(([k,v],i)=>{const ls=d.wrap(v,W-2*M-170,10.5),h=Math.max(24,10+ls.length*14);if(i%2===0)d.rect(M,y,W-2*M,h,'#f6f8fa');d.text(M+10,y+16,k,{size:9.5,bold:true,color:'#57606a'});ls.forEach((l,j)=>d.text(M+170,y+16+j*14,l,{size:10.5,color:'#1f2328'}));y+=h});
+  y+=26;d.text(M,y,'Signature',{size:9,color:'#57606a'});d.line(M+60,y+2,M+260,y+2,'#8c959f',.6);d.text(M+300,y,'Date',{size:9,color:'#57606a'});d.line(M+330,y+2,W-M,y+2,'#8c959f',.6);
+  pdfFoot(d);
+  shareOrDownload('Shift-'+r.date+'-'+slug(r.site)+'.pdf',d.blob(),'application/pdf');
+}
+function pdfRecords(list,label){
+  if(!list.length){toast('No shifts to put in the PDF');return}
+  const d=PDF().page(),W=d.W,H=d.H,M=40;
+  pdfHead(d,'Payment record',label);
+  const L=list.slice().sort((a,b)=>a.c.st-b.c.st);
+  const done=L.filter(x=>x.c.state==='done');
+  const sums=[['Earned',done.reduce((s,x)=>s+x.c.amt,0)],['Received',L.reduce((s,x)=>s+x.c.got,0)],['Still owed',L.reduce((s,x)=>s+x.c.owed,0)],['Overdue',L.reduce((s,x)=>s+(x.c.late?x.c.owed:0),0)]];
+  let y=116;const bw=(W-2*M-30)/4;
+  sums.forEach(([l,v],i)=>{const x=M+i*(bw+10);d.rr(x,y,bw,48,6,'#f6f8fa').text(x+10,y+17,l,{size:9,color:'#57606a'}).text(x+10,y+37,money(v),{size:14,bold:true,color:i===3&&v>0?'#b42318':'#0b2d5c'})});
+  y+=66;
+  const C={date:M,shift:M+64,work:M+212,hrs:M+318,pay:M+380,got:M+444,st:M+452};
+  const head=()=>{d.rect(M,y,W-2*M,20,'#0b2d5c');[['Date',C.date+6],['Shift',C.shift],['Work type',C.work]].forEach(([t,x])=>d.text(x,y+14,t,{size:8.5,bold:true,color:'#ffffff'}));[['Hours',C.hrs],['Pay',C.pay],['Received',C.got]].forEach(([t,x])=>d.text(x,y+14,t,{size:8.5,bold:true,color:'#ffffff',align:'right'}));d.text(C.st+4,y+14,'Status',{size:8.5,bold:true,color:'#ffffff'});y+=20};
+  head();
+  L.forEach(({r,c},i)=>{
+    if(y+26>H-56){d.page();y=50;d.text(M,y-14,'Shift Pay · Payment record (continued)',{size:9,color:'#57606a'});head()}
+    if(i%2)d.rect(M,y,W-2*M,26,'#f6f8fa');
+    const s=statusOf(r,c);
+    d.text(C.date+6,y+11,fS(r.date),{size:8.5,bold:true}).text(C.date+6,y+21,r.date.slice(0,4),{size:7.5,color:'#57606a'});
+    d.text(C.shift,y+11,d.fit(r.site,140,8.5,true),{size:8.5,bold:true}).text(C.shift,y+21,d.fit(r.company,140,7.5),{size:7.5,color:'#57606a'});
+    d.text(C.work,y+16,d.fit(tLabel(r),70,8),{size:8});
+    d.text(C.hrs,y+16,fH(c.hrs),{size:8.5,align:'right'}).text(C.pay,y+16,money(c.amt),{size:8.5,align:'right'}).text(C.got,y+16,c.got?money(c.got):'–',{size:8.5,align:'right'});
+    const bwd=Math.min(W-M-C.st-4,d.width(s.label,7.5,true)+12);d.rr(C.st+2,y+6,bwd,14,7,SBG[s.k]).text(C.st+2+bwd/2,y+16,s.label,{size:7.5,bold:true,color:SFG[s.k],align:'center'});
+    y+=26;
+  });
+  if(y+24>H-56){d.page();y=50}
+  d.line(M,y,W-M,y,'#0b2d5c',1);y+=16;
+  d.text(C.shift,y,'Total, '+L.length+' shift'+(L.length==1?'':'s'),{size:9,bold:true,color:'#0b2d5c'}).text(C.hrs,y,fH(L.reduce((s,x)=>s+x.c.hrs,0)),{size:9,bold:true,align:'right'}).text(C.pay,y,money(L.reduce((s,x)=>s+x.c.amt,0)),{size:9,bold:true,align:'right'}).text(C.got,y,money(sums[1][1]),{size:9,bold:true,align:'right'});
+  pdfFoot(d);
+  shareOrDownload('Shift-Pay-record-'+ymd(new Date())+'.pdf',d.blob(),'application/pdf');
+}
+const payLabel=()=>{const f=PF.find(p=>p[0]===U.pf)[1],m=U.pm==='all'?'All months':MONL[+U.pm.slice(5)-1]+' '+U.pm.slice(0,4);return m+' · '+f+(pq.trim()?' · search "'+pq.trim()+'"':'')};
+
+async function toAvatar(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const s=Math.min(img.naturalWidth,img.naturalHeight),cv=document.createElement('canvas');cv.width=cv.height=256;
+    const g=cv.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,256,256);g.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,256,256);
+    return cv.toDataURL('image/jpeg',.85);
+  }finally{URL.revokeObjectURL(url)}
+}
+$('#photo-file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  let url;try{url=await toAvatar(f)}catch(x){toast('That picture could not be read. Try a JPG or PNG.');return}
+  if(photoTarget==='gate'||!$('#gate').hidden){gatePhoto=url;const a=$('#gate-av');a.style.backgroundImage='url("'+url+'")';a.innerHTML='';return}
+  const prev=S.photo;S.photo=url;if(!saveS()){S.photo=prev;return}render();toast('Profile photo saved');
+});
+
+const tip=$('#tip');
+function showTip(el,x,y){tip.textContent=el.dataset.tip;tip.hidden=false;const b=tip.getBoundingClientRect();let L=x+12,T=y-b.height-12;if(L+b.width>innerWidth-8)L=x-b.width-12;if(L<8)L=8;if(T<8)T=y+18;tip.style.left=L+'px';tip.style.top=T+'px'}
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el,e.clientX,e.clientY);else if(!tip.hidden)tip.hidden=true});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const b=el.getBoundingClientRect();showTip(el,b.left+b.width/2,b.top)}});
+document.addEventListener('focusout',()=>{tip.hidden=true});
+document.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-edit],[data-pay],[data-tab],[data-f],[data-add],[data-flip],[data-menu],[data-close-menu],[data-sample],[data-unsample]');if(!t)return;
-  if(t.dataset.edit!=null){menu(false);openSheet(t.dataset.edit)}
-  else if(t.dataset.pay!=null)markPaid(t.dataset.pay);
-  else if(t.dataset.tab){menu(false);go(t.dataset.tab)}
-  else if(t.dataset.f){filter=t.dataset.f;$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));renderShifts(all())}
-  else if(t.hasAttribute('data-add')){menu(false);openSheet()}
+  const t=e.target.closest('[data-edit],[data-pay],[data-pdf],[data-view],[data-add],[data-add-day],[data-flip],[data-side],[data-close-side],[data-day],[data-cal],[data-sf],[data-pf],[data-range],[data-sample],[data-unsample],[data-photo]');if(!t)return;
+  const ds=t.dataset;
+  if(ds.pdf!=null)pdfShift(ds.pdf);
+  else if(ds.pay!=null)markPaid(ds.pay);
+  else if(ds.edit!=null)openSheet(ds.edit);
+  else if(ds.view){go(ds.view);render()}
+  else if(t.hasAttribute('data-add'))openSheet();
+  else if(t.hasAttribute('data-add-day'))openSheet(null,U.sel);
   else if(t.hasAttribute('data-flip')){const on=$('#flip').classList.toggle('on');$('#next').setAttribute('aria-hidden',String(on));$('#nextBack').setAttribute('aria-hidden',String(!on))}
-  else if(t.hasAttribute('data-menu'))menu(true);
-  else if(t.hasAttribute('data-close-menu'))menu(false);
+  else if(t.hasAttribute('data-side'))side(true);
+  else if(t.hasAttribute('data-close-side'))side(false);
+  else if(ds.day){U.sel=ds.day;const d=parseD(ds.day);if(d.getMonth()!==U.calM||d.getFullYear()!==U.calY){U.calY=d.getFullYear();U.calM=d.getMonth()}saveU();renderCal(all());if(matchMedia('(max-width:1399px)').matches)$('#day-panel').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ds.cal){if(ds.cal==='today'){const n=new Date();U.calY=n.getFullYear();U.calM=n.getMonth();U.sel=ymd(n)}else{const d=new Date(U.calY,U.calM+(ds.cal==='next'?1:-1),1);U.calY=d.getFullYear();U.calM=d.getMonth()}saveU();renderCal(all())}
+  else if(ds.sf){U.sf=ds.sf;saveU();renderShifts(all())}
+  else if(ds.pf){U.pf=ds.pf;saveU();renderPay(all())}
+  else if(ds.range){U.range=ds.range;saveU();renderStats(all())}
   else if(t.hasAttribute('data-sample'))loadSample();
   else if(t.hasAttribute('data-unsample'))removeSample();
+  else if(t.hasAttribute('data-photo')){photoTarget=t.closest('#gate')?'gate':'set';$('#photo-file').click()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#side').classList.contains('open'))side(false)});
 $('#q').addEventListener('input',e=>{q=e.target.value;renderShifts(all())});
+$('#pq').addEventListener('input',e=>{pq=e.target.value;renderPay(all())});
+$('#sq').addEventListener('input',e=>{sq=e.target.value;const A=all();renderChrome(A,totals(A))});
+$('#st-type').addEventListener('change',e=>{U.st=e.target.value;saveU();renderShifts(all())});
+$('#pm').addEventListener('change',e=>{U.pm=e.target.value;saveU();renderPay(all())});
+$('#pay-csv').addEventListener('click',()=>{const L=payList(all());if(L.length)exportCSV(L);else toast('No shifts in this list')});
+$('#pay-pdf').addEventListener('click',()=>pdfRecords(payList(all()),payLabel()));
+$('#b-pdf').addEventListener('click',()=>pdfRecords(all(),'All records'));
+$('#b-csv').addEventListener('click',()=>{const A=all();if(A.length)exportCSV(A);else toast('There are no shifts yet')});
+$('#b-backup').addEventListener('click',backup);$('#top-backup').addEventListener('click',backup);
+$('#b-restore').addEventListener('click',()=>$('#restore-file').click());
+$('#restore-file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());const arr=Array.isArray(d)?d:d&&Array.isArray(d.shifts)?d.shifts:null;if(!arr)throw 0;
+    const clean=arr.map(cleanRow).filter(Boolean),prev=rows,prevS={...S};rows=clean;if(d.settings)S={...S,...cleanS(d.settings)};saveS();saveRows();render();
+    toast('Restored '+clean.length+' shifts',()=>{rows=prev;S=prevS;saveS();saveRows();render()})}
+  catch(x){toast('That file is not a Shift Pay backup')}
+});
+$('#b-sample').addEventListener('click',()=>{rows.some(r=>r.sample)?removeSample():loadSample()});
+let wipeArm=0;
+$('#b-wipe').addEventListener('click',()=>{
+  if(!rows.length){toast('There is nothing to delete');return}
+  if(!wipeArm){$('#b-wipe-t').textContent='Tap again to delete every shift';wipeArm=setTimeout(()=>{wipeArm=0;$('#b-wipe-t').textContent='Delete all shifts'},3500);return}
+  clearTimeout(wipeArm);wipeArm=0;$('#b-wipe-t').textContent='Delete all shifts';const prev=rows;rows=[];commit('All shifts deleted',prev);
+});
+$('#set-name').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,40);if(!v){e.target.value=S.name;toast('Your name cannot be empty');return}S.name=v;saveS();render();toast('Name saved')});
+$('#set-gap').addEventListener('change',e=>{const v=num(e.target.value);S.gap=v==null?7:Math.min(90,Math.max(0,Math.round(v)));saveS();render()});
+$('#set-cur').addEventListener('change',e=>{S.cur=e.target.value.trim().slice(0,3)||'£';saveS();render()});
+$('#set-photo-rm').addEventListener('click',()=>{const prev=S.photo;S.photo='';saveS();render();toast('Photo removed',()=>{S.photo=prev;saveS();render()})});
+$('#toast-u').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('#toast').hidden=true;if(f)f()});
+
 $('#f').addEventListener('submit',save);
 $('#f').addEventListener('input',sync);
 $('#f').addEventListener('change',e=>{
@@ -631,7 +1036,8 @@ $('#f').addEventListener('change',e=>{
     const k=$('#f-company').value.trim().toLowerCase();
     const last=rows.filter(r=>String(r.company||'').trim().toLowerCase()===k&&okD(r.date)).sort((a,b)=>b.date.localeCompare(a.date))[0];
     if(last){
-      setR('type',last.type==='delivery'?'delivery':'security');setR('mode',last.mode==='fixed'?'fixed':'hourly');
+      setR('type',tk(last));setR('mode',last.mode==='fixed'?'fixed':'hourly');
+      if(!$('#f-tname').value&&last.typeName)$('#f-tname').value=last.typeName;
       if(!$('#f-rate').value&&last.rate!=null)$('#f-rate').value=last.rate;
       if(!$('#f-site').value)$('#f-site').value=last.site||'';
       if(!$('#f-address').value)$('#f-address').value=last.address||'';
@@ -651,42 +1057,29 @@ $('#f').addEventListener('change',e=>{
 $('#s-x').addEventListener('click',closeSheet);
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 $('#sheet').addEventListener('close',()=>{editing=null});
+$('#f-pdf').addEventListener('click',()=>{if(editing)pdfShift(editing.id)});
 $('#f-del').addEventListener('click',()=>{
   if(!editing)return;
   if(!delArm){$('#f-del').textContent='Tap again to delete';delArm=setTimeout(()=>{delArm=0;$('#f-del').textContent='Delete'},3000);return}
   clearTimeout(delArm);delArm=0;const id=editing.id,prev=rows;rows=rows.filter(x=>x.id!==id);closeSheet();commit('Shift deleted',prev);
 });
-$('#s-name').addEventListener('input',e=>{S.name=e.target.value.trim().slice(0,30);saveS();render()});
-$('#s-gap').addEventListener('change',e=>{const v=num(e.target.value);S.gap=v==null?7:Math.min(90,Math.max(0,Math.round(v)));saveS();render()});
-$('#s-cur').addEventListener('change',e=>{S.cur=e.target.value.trim().slice(0,3)||'£';saveS();render()});
-$('#m-backup').addEventListener('click',backup);
-$('#m-csv').addEventListener('click',exportCSV);
-$('#m-restore').addEventListener('click',()=>$('#restore-file').click());
-$('#restore-file').addEventListener('change',async e=>{
-  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());const arr=Array.isArray(d)?d:d&&Array.isArray(d.shifts)?d.shifts:null;if(!arr)throw 0;
-    const clean=arr.map(cleanRow).filter(Boolean),prev=rows,prevS={...S};rows=clean;if(d.settings)S={...S,...cleanS(d.settings)};saveS();menu(false);
-    saveRows();render();toast('Restored '+clean.length+' shifts',()=>{rows=prev;S=prevS;saveS();saveRows();render()})}
-  catch(x){toast('That file is not a Shift Pay backup')}
-});
-$('#m-sample').addEventListener('click',()=>{menu(false);rows.some(r=>r.sample)?removeSample():loadSample()});
-let wipeArm=0;
-$('#m-wipe').addEventListener('click',()=>{
-  if(!rows.length){toast('There is nothing to delete');return}
-  if(!wipeArm){$('#m-wipe-t').textContent='Tap again to delete everything';wipeArm=setTimeout(()=>{wipeArm=0;$('#m-wipe-t').textContent='Delete all data'},3500);return}
-  clearTimeout(wipeArm);wipeArm=0;$('#m-wipe-t').textContent='Delete all data';const prev=rows;rows=[];menu(false);commit('All shifts deleted',prev);
-});
-$('#toast-u').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('#toast').hidden=true;if(f)f()});
 
-const tilt=$('#tilt'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-tilt.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still)return;const b=tilt.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;tilt.style.transform='rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*8).toFixed(2)+'deg)'});
-tilt.addEventListener('pointerleave',()=>{tilt.style.transform=''});
+$('#gate-f').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('#gate-name').value.trim().slice(0,40);
+  if(!v){$('#gate-err').textContent='Please enter your name.';$('#gate-name').focus();return}
+  S.name=v;if(gatePhoto)S.photo=gatePhoto;
+  if(!saveS()&&gatePhoto){S.photo='';saveS()}
+  $('#gate').hidden=true;render();go(U.view);
+});
 
 loadAll();
-$('#nostore').hidden=canStore;
-render();
+render();go(U.view);
+if(!S.name){$('#gate').hidden=false;setTimeout(()=>{try{$('#gate-name').focus({preventScroll:true})}catch(e){}},80)}
+if(!canStore)setTimeout(()=>toast('This browser is not keeping data here. Open Shift Pay from its own link to save.'),400);
 setInterval(render,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+addEventListener('resize',()=>{if(!matchMedia('(max-width:959px)').matches){$('#side').inert=false;$('#side').classList.remove('open');$('#scrim').hidden=true}else if(!$('#side').classList.contains('open'))$('#side').inert=true});
+if(matchMedia('(max-width:959px)').matches)$('#side').inert=true;
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 try{if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
